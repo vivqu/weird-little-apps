@@ -9,7 +9,19 @@ screenshots and writing `tagline` / `why` while the agent works: `name`, `hidden
 `form_factor`, `by`, `why: TODO`, `collected` (the exact current time as a UTC timestamp, from `date -u +%Y-%m-%dT%H:%M:%SZ`,
 e.g. `2026-11-27T20:58:15Z`: the real minute, never a bare date or a round hour, so entries started the same day keep the
 order they were started instead of falling back to the id), plus `created` and `links` when they're already known from the
-first look (the App Store lookup, the home page). No `screenshots:` block. Everything after that is a targeted edit.
+first look (the App Store lookup, the home page), and a placeholder `screenshots:` block for the creator to fill in:
+
+```yaml
+screenshots:
+  - image: ./toadd.jpg
+    alt: example photo
+    caption: start here
+    taken: <today>
+```
+
+Everything after that is a targeted edit. The creator starts editing the file the moment the skeleton lands, so after
+writing it the agent only ever appends or edits one field at a time, never touches the `screenshots:` block until step 2,
+and re-reads immediately before each write.
 
 **Never rewrite `index.yaml` from memory.** The creator edits `tagline` and `why` while the agent is researching, so a copy
 read at the start of the session is stale by the time the research is done. Re-read the file immediately before every
@@ -82,7 +94,9 @@ Fetching (WebFetch is blocked for most of these):
 ## 4. Created date (agent)
 
 Skip if `created` is already set. Otherwise, month precision: first commit (GitHub API / `git log --reverse`) → oldest
-first-party post (launch post, Show HN, tweet) → oldest coverage. Say which.
+first-party post (launch post, Show HN, tweet) → oldest coverage. Say which. When the first commit is far ahead of the
+launch (a repo opened years before the app was rebuilt and shipped), the launch post wins: the date is when the thing
+people can use appeared, not when the folder did.
 
 ## 5. Check the frames (agent)
 

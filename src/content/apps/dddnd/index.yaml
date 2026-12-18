@@ -1,0 +1,53 @@
+name: DDDnD
+tagline: tabletop software development
+url: https://dddnd.app/
+form_factor: web
+by:
+  - name: Moriel Schottlender
+    url: https://moriel.tech/
+why: sometimes a joke about your job can turn into [real reflections](https://blog.moriel.tech/posts/dddnd-mirror/) on working dynamics
+collected: 2026-12-18T08:46:31Z
+
+created: 2026-04-18
+tags: [vue]
+links:
+  - label: writeup
+    url: https://blog.moriel.tech/posts/ddddnd-intro
+  - label: all the blog posts
+    url: https://blog.moriel.tech/tags/DDDnD
+  - label: source code
+    url: https://github.com/mooeypoo/DDDnD
+  - label: player help
+    url: https://mooeypoo.github.io/DDDnD/guide/gameplay
+  - label: game design
+    url: https://mooeypoo.github.io/DDDnD/dashboard/
+
+quotes:
+  - text: |-
+      I made a satirical card game about software architecture where technical debt has delayed effects and the VP of Product always wants features.
+    url: https://notacult.social/@mooeypoo/116437273326160534
+    date: 2026-04-20
+  - text: |-
+      Then AI-assisted development happened, and suddenly a side project I’d been slowly building could actually become something. I spent a couple of months of my spare time bringing the concept to life — redesigning the architecture, iterating on the game mechanics, building fairness testing tools to make sure the simulation wasn’t quietly broken, and writing the content that makes the cards feel true rather than just clever.
+
+      The seed for this game was planted in a conversation with Kate Chapman and Diana Montalion at DDD Europe 2024, which is either poetic or on-brand, depending on how you feel about bounded contexts.
+    url: https://blog.moriel.tech/posts/ddddnd-intro
+    date: 2026-04-18
+
+screenshots:
+  - image: ./landing.jpg
+    alt: a torchlit stone chamber behind a dark panel reading choose your quest, shape the system, with three notes on your quest, each turn and the catch, and an enter the chamber button
+    caption: choose your own (developer) adventure
+    taken: 2026-12-18
+  - image: ./game.jpg
+    alt: choose your adventure, five fanned scenario cards from the easy merger of minor chaos to the hard microservice sprawl, with a join the council panel and a row of pixel-art character classes below
+    caption: pick your character
+    taken: 2026-12-18
+  - image: ./start.jpg
+    alt: turn 1 of 11 in the merger of minor chaos, six score vials from clarity 28 to purse 66, pixel-art stakeholders from the vp of product to the lead developer watching a round war table, and a hand of six cards like introduce anti-corruption layer
+    caption: game, start!
+    taken: 2026-12-18
+  - image: ./end.jpg
+    alt: the council adjourns, the table stills, a view results box over the war table on the last turn, every stakeholder now allied and cheering, with clarity 92, craft 101 and morale 186 along the top
+    caption: did we win?
+    taken: 2026-12-18
