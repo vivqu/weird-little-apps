@@ -16,10 +16,11 @@ read at the start of the session is stale by the time the research is done. Re-r
 write, and make targeted edits (Edit tool, one field at a time) rather than writing the whole file back from a heredoc
 or a Write call. Every line the task doesn't add stays byte-for-byte as it is in the working tree.
 
-## 1. Screenshots (creator, or `node scripts/capture.mjs <id>` for the landing shot)
+## 1. Screenshots (creator, unless they ask)
 
-- **The agent never downloads screenshots.** App Store / Google Play images included: the creator adds every screenshot
-  file to the entry folder themselves. The agent leaves `screenshots:` for whatever is already in the folder, and
+- **The agent doesn't take or download screenshots unless the user asks for it.** No `capture.mjs`, no App Store / Google
+  Play images on the agent's own initiative: the creator adds every screenshot file to the entry folder themselves. When
+  they do ask ("take the landing shot"), `node scripts/capture.mjs <id>` matches a hand capture's shape. The agent leaves `screenshots:` for whatever is already in the folder, and
   writes the entry without it when the folder is empty (the build logs it, which is fine).
 - Hand captures: Retina MacBook browser content area (3024x~1720). `capture.mjs` produces the same shape (1512x860 at 2x),
   so mixing the two is fine.

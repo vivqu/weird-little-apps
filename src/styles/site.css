@@ -261,6 +261,19 @@ main { max-width: 72rem; margin: 0 auto; }
 /* the fallback too: the sibling rule above would give it 1.5rem on top the moment the wrapper lands in front of
    it (and it must outrank that rule, hence the long :is()) */
 .label .embed-slot > :is(blockquote, iframe, div.twitter-tweet-rendered, div.bluesky-embed) { margin: 0 !important; }
+/* a post inside the maker's own blockquote (a quote with `post`): the words lead into it, the maker's credit line
+   follows it, so it takes the paragraph gap on both sides rather than the 1.5rem between separate quotes. As text
+   (no script, narrow viewport) the post is not a second tape rule inside the first but a skeleton of the card it
+   stands for (`.post-card`, the same white card with a periwinkle outline as the placeholder): an avatar circle with
+   the name and host (the link to the post) beside it, the words, then the date. The placeholder ghost clones it, so the same
+   header shows on desktop while the provider's card loads */
+.label blockquote > :is(.embed-slot, .video, blockquote) { margin: 0.7rem 0 0.8rem !important; }
+.label .post-card { box-sizing: border-box; max-width: 540px; padding: 0.8rem 1rem 0.85rem; border: 1.5px solid var(--tape); border-radius: 12px; background: #fff; }
+.label .post-card p:last-of-type { margin-bottom: 0.5rem; }
+.label :is(.post-card, .embed-ghost) header { display: grid; grid-template-columns: auto 1fr; column-gap: 0.6rem; align-items: center; margin-bottom: 0.6rem; font-size: 0.78rem; line-height: 1.25; }
+.label :is(.post-card, .embed-ghost) header i { grid-row: 1 / 3; width: 2rem; height: 2rem; border: 1.5px solid var(--tape); border-radius: 50%; background: color-mix(in srgb, var(--tape) 40%, #fff); }
+.label :is(.post-card, .embed-ghost) header b { font-weight: 600; }
+.label :is(.post-card, .embed-ghost) header a { color: var(--ink-muted); }
 /* while the slot holds its ghost (the detail page's inline script: a copy of the fallback quote that stays until
    the provider's iframe reports a height) it is drawn as a light card the shape of the post to come: a periwinkle
    outline with the words inside and, for a post with a picture, a dashed box where the picture will land.

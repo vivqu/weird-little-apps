@@ -1,0 +1,61 @@
+name: Retrocodex
+tagline: misconceptions we learned in school
+url: https://theretrocodex.com/
+form_factor: web
+by:
+  - name: Christina Nguyen
+    url: https://dreamshellstudios.com
+why: I didn't know that so many "facts" that we were taught as kids are wrong!
+collected: 2026-12-18T08:21:36Z
+
+created: 2025-12
+tags: [vibe-coded]
+links:
+  - label: about
+    url: https://theretrocodex.com/about
+  - label: the maker's portfolio
+    url: https://github.com/christina245/design-portfolio/blob/main/index.html
+  - label: the viral post
+    url: https://www.instagram.com/p/DOqaJ5Gjj4a/?img_index=1
+
+quotes:
+  - text: |-
+      This website was inspired by a viral social media post that's been going around since 2020:
+    url: https://theretrocodex.com/about
+    post:
+      text: |-
+        Website idea: you input the year you graduated high school and the website generates a list of outdated “facts” and concepts you were taught in school that have since been disproven.
+      url: https://x.com/ericnakagawa/status/1335833653738258434
+      by: Eric Nakagawa
+      date: 2020-12-07
+      embed: true
+  - text: |-
+      I understand that many people have had different experiences of what they were taught in school and everyday life, mostly depending on location. That's why I made the website interactive and community-driven: just like on Reddit, people will be submitting their own facts with sources and commenting on each fact to account for a wide variety of perspectives!
+    url: https://www.applauncher.io/launch/feed/retrocodex
+    date: 2026-07-20
+  - text: Designed manually on Figma, brought to life with AI solo.
+    url: https://github.com/christina245/design-portfolio/blob/main/index.html
+
+recs:
+  - { title: A List of Things You Learned in School that Aren't True, url: https://www.youtube.com/watch?v=tK1ctEZjF4w, by: Chris Williamson, date: 2026-07-05 }
+  - { title: What have you learned that's now outdated?, url: https://news.ycombinator.com/item?id=50413708, by: Hacker News, date: 2026-11-08 }
+  - { title: 11 Things I Learned in School That Aren’t True Anymore, url: https://bewellthy.substack.com/p/11-things-i-learned-in-school-that, by: Be Wellthy, date: 2026-11-09 }
+
+screenshots:
+  - image: ./landing.jpg
+    alt: a dark page asking what have you learned that's now outdated, with a yyyy box for the year you graduated high school, a get the update button, seven coloured category pills from history to gender & sexuality, and two fact cards below crossing out the four oceans and the food pyramid
+    caption: when did you graduate
+    taken: 2026-12-18
+  - image: ./disclaimer.jpg
+    alt: a wait! pop-up over the results, scrungy the squirrel at a laptop beside three ticked disclaimers, that some facts may not apply to your lived experiences, that urban legends and family folklore are included, and that what counts as accurate is always evolving, above a view results button
+    caption: mileage may vary
+    taken: 2026-12-18
+  - image: ./results.jpg
+    alt: the results for a 2010 graduate, here's what changed since, with toggles for taught in school, folk wisdom and media claims down the left and fact cards crossing out neanderthals never interbred with modern humans, the t. rex's permanent snarl, not knowing dinosaur colours and swaziland
+    caption: what changed
+    taken: 2026-12-18
+  - image: ./results-2.jpg
+    alt: further down the 2010 results, myths and misconceptions that may still be taught today, with cards crossing out the nile as the only river that flows north, rosa parks being too tired to move, the ottomans colonising algeria like france and philippine independence in 1898
+    caption: what hasn't changed (yet)
+    taken: 2026-12-18
+  

@@ -46,7 +46,7 @@ const frameRatio = (s: (typeof shots)[number]) => (s.tall || Math.abs(ratio(s) /
 const matVars = [`--shot: ${shot.toFixed(4)}`, ...shots.map((s, j) => `--r${j + 1}: ${frameRatio(s).toFixed(4)}`)].join('; ');
 // an embedded quote's blockquote needs an id (the provider's script finds it by id to remove it once
 // its iframe is ready) and an inline width (the script copies the inline style onto the iframe)
-const embeds = (app.quotes ?? []).map((q) => embedFor(app, q));
+const embeds = (app.quotes ?? []).map((q) => embedFor(app, q.post ?? q));
 const embedScripts = [...new Set(embeds.flatMap((e) => (e && 'script' in e ? [e.script] : [])))];
 // the share card: the capture that sizes the stage (a landscape one, else the first), as a plain JPEG for the unfurlers
 const cover = wide ?? shots[0];
@@ -129,23 +129,41 @@ const image = card && { src: card.src, width: Number(card.attributes.width), hei
         <section>
           <h2>maker’s words</h2>
           {app.quotes.map((q, i) => {
+            // a quote with a `post` is the maker's words leading into someone else's post: the post (embedded or as
+            // text) sits inside the maker's blockquote, between the words and the maker's credit line
+            const p = q.post ?? q;
             const e = embeds[i];
-            if (e && 'iframe' in e)
-              return <iframe class="video" src={e.iframe} title={q.text} loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>;
-            const post = e && 'script' in e ? e : undefined;
-            const quote = (
-              <blockquote class={post?.cls} id={post && `embed-${i + 1}`} style={post && 'width: 100%; max-width: 540px'} {...post?.attrs}>
-                {q.text.trim().split(/\n+/).map((line) => <p>{line}</p>)}
-                <footer>{q.by ?? app.by[0].name}{q.date && `, ${fmtDate(q.date)}`} · <a href={q.url}>source</a></footer>
+            const words = (t: string) => t.trim().split(/\n+/).map((line) => <p>{line}</p>);
+            const credit = (x: typeof p) => <footer>{x.by ?? app.by[0].name}{x.date && `, ${fmtDate(x.date)}`} · <a href={x.url}>source</a></footer>;
+            let shown;
+            if (e && 'iframe' in e) {
+              shown = <iframe class="video" src={e.iframe} title={p.text} loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>;
+            } else {
+              const post = e && 'script' in e ? e : undefined;
+              // a nested post reads as a skeleton of the card it stands for: a header with an avatar circle, name and
+              // host (the one link, to the post), the words, then the date; the desktop placeholder (the ghost) clones it, header and all
+              shown = (
+                <blockquote class:list={[post?.cls, q.post && 'post-card']} id={post && `embed-${i + 1}`} style={post && 'width: 100%; max-width: 540px'} {...post?.attrs}>
+                  {q.post && <header><i aria-hidden="true"></i><b>{p.by ?? app.by[0].name}</b><a href={p.url}>{new URL(p.url).hostname.replace(/^www\./, '')}</a></header>}
+                  {words(p.text)}
+                  {q.post ? p.date && <footer>{fmtDate(p.date)}</footer> : credit(p)}
+                </blockquote>
+              );
+              // the slot holds the card's rough height while the provider swaps the blockquote for its iframe, so the
+              // page doesn't collapse and regrow; a post with a picture or video (`media: true` on the quote, or an X
+              // post whose text ends in its pic.twitter.com link) gets the tall one. Only an estimate: the real height
+              // arrives from the iframe once it has rendered
+              const kind = p.media || /pic\.twitter\.com\//.test(p.text) ? 'media' : 'text';
+              if (post) shown = <div class="embed-slot" data-kind={kind}>{shown}</div>;
+            }
+            if (!q.post) return shown;
+            return (
+              <blockquote>
+                {words(q.text)}
+                {shown}
+                {credit(q)}
               </blockquote>
             );
-            if (!post) return quote;
-            // the slot holds the card's rough height while the provider swaps the blockquote for its iframe, so the
-            // page doesn't collapse and regrow; a post with a picture or video (`media: true` on the quote, or an X
-            // post whose text ends in its pic.twitter.com link) gets the tall one. Only an estimate: the real height
-            // arrives from the iframe once it has rendered
-            const kind = q.media || /pic\.twitter\.com\//.test(q.text) ? 'media' : 'text';
-            return <div class="embed-slot" data-kind={kind}>{quote}</div>;
           })}
         </section>
       ) : null}

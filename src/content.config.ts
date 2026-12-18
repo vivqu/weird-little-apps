@@ -34,6 +34,18 @@ const rec = z
   .union([z.url(), z.object({ title: z.string().min(1), url: z.url(), by: z.string().optional(), date: z.coerce.date().optional() })])
   .transform((r) => (typeof r === 'string' ? { title: labelFor(r), url: r } : r));
 
+// the maker's own words (or, nested as a quote's `post`, someone else's that the maker's words lead into)
+const quote = z.object({
+  text: z.string().min(1),
+  url: z.url(),
+  by: z.string().optional(),
+  date: z.coerce.date().optional(),
+  // show the post itself (Threads or X, via the provider's script; the text stays as the fallback) or the video (YouTube; the text is the player's title)
+  embed: z.boolean().optional(),
+  // the embedded post carries a picture or video, so its slot reserves the tall height while the card loads
+  media: z.boolean().optional(),
+});
+
 const apps = defineCollection({
   loader: glob({
     pattern: '*/index.{yaml,yml}',
@@ -71,15 +83,10 @@ const apps = defineCollection({
       recs: z.array(rec).optional(),
       quotes: z
         .array(
-          z.object({
-            text: z.string().min(1),
-            url: z.url(),
-            by: z.string().optional(),
-            date: z.coerce.date().optional(),
-            // show the post itself (Threads or X, via the provider's script; the text stays as the fallback) or the video (YouTube; the text is the player's title)
-            embed: z.boolean().optional(),
-            // the embedded post carries a picture or video, so its slot reserves the tall height while the card loads
-            media: z.boolean().optional(),
+          quote.extend({
+            // a post the maker's words lead into (an "inspired by this:" sentence, then someone else's post): shown inside
+            // the maker's blockquote, under the words and above the maker's credit line, usually with `embed: true`
+            post: quote.optional(),
           }),
         )
         .optional(),

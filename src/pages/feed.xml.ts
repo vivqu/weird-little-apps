@@ -17,11 +17,12 @@ const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const note = (why: string) => esc(why).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>');
 
 // the maker's own words, from the museum label: the first quote, cut to a sentence or two at a word boundary, with who said
-// it and a link to where. A quote whose url is a YouTube video is skipped: its text is the video's title, not words
+// it and a link to where. A quote whose url is a YouTube video is skipped: its text is the video's title, not words;
+// so is a quote with a `post`, whose words only lead into someone else's post
 const WORDS_MAX = 200;
 const VIDEO = /(^|\.)(youtube\.com|youtu\.be)$/;
 function words(a: App) {
-  const q = (a.quotes ?? []).find((q) => !VIDEO.test(new URL(q.url).hostname));
+  const q = (a.quotes ?? []).find((q) => !q.post && !VIDEO.test(new URL(q.url).hostname));
   if (!q) return;
   let text = q.text.replace(/\s+/g, ' ').trim();
   if (text.length > WORDS_MAX) text = text.slice(0, text.lastIndexOf(' ', WORDS_MAX)).replace(/[\s,;:.!?…-]+$/, '') + '…';
