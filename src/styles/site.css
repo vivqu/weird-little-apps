@@ -111,15 +111,17 @@ main { max-width: 72rem; margin: 0 auto; }
 .wall a:hover .phone { translate: 0 -1px; box-shadow: 4px 4px 0 var(--shadow-hover); }
 /* a foldable (`fold: true`, the iPhone Duo open): the paint-tin pose, lid up and base flat, standing in the phonebox. Each half
    is a box twice as wide as tall relative to the capture (aspect-ratio 2r, r = the capture's own width / height, set on the
-   tin) holding the whole image at the half's width; the base's copy is shifted up by half its own height, so the seam is
-   exactly the middle of the capture at any size. Same ink and peach as the phone; no buttons or hinge marks (the phone has
-   none, and the Duo's hinge is a smooth spine on the back). Perspective is fixed: the tin is ~155px wide on the wall */
+   tin) holding a copy of the image at the same shape, which picks its half with object-position (top for the lid, bottom
+   for the base), so the seam is exactly the middle of the capture at any size. The halves are cut by the images themselves
+   rather than by overflow and a shift, so a DOM rasterizer that reads boxes and object-fit but not clipping (Destroy Any
+   Website) still draws each half with its own half. Same ink and peach as the phone; no buttons or hinge marks (the phone
+   has none, and the Duo's hinge is a smooth spine on the back). Perspective is fixed: the tin is ~155px wide on the wall */
 .wall .tin { --pp: 0.18rem; display: flex; flex-direction: column; width: 52%; perspective: 760px; transform: rotate(var(--tilt, 2deg)); transition: translate .25s ease; }
 .wall .tin .lid, .wall .tin .base { position: relative; box-sizing: content-box; aspect-ratio: calc(2 * var(--r)); overflow: hidden; border: 2px solid var(--rule); background: var(--bar); }
 .wall .tin .lid { padding: var(--pp) var(--pp) 0; border-bottom: 0; border-radius: 1rem 1rem 2px 2px; transform: rotateX(-26deg); transform-origin: bottom center; }
 .wall .tin .base { padding: 0 var(--pp) var(--pp); border-radius: 2px 2px 1rem 1rem; transform: rotateX(58deg); transform-origin: top center; box-shadow: 4px 6px 0 var(--shadow); transition: box-shadow .25s ease; }
-.wall .tin .cover { position: absolute; left: var(--pp); top: var(--pp); width: calc(100% - 2 * var(--pp)); height: auto; aspect-ratio: var(--r); object-fit: cover; object-position: center; border: 1.5px solid var(--rule); border-radius: 8% / 5.5%; }
-.wall .tin .base .cover { top: 0; translate: 0 -50%; }
+.wall .tin .cover { position: absolute; left: var(--pp); top: var(--pp); width: calc(100% - 2 * var(--pp)); height: auto; aspect-ratio: calc(2 * var(--r)); object-fit: cover; object-position: 50% 0%; border: 1.5px solid var(--rule); border-bottom: 0; border-radius: 8% 8% 0 0 / 11% 11% 0 0; }
+.wall .tin .base .cover { top: 0; object-position: 50% 100%; border-bottom: 1.5px solid var(--rule); border-top: 0; border-radius: 0 0 8% 8% / 0 0 11% 11%; }
 .wall a:hover .tin { translate: 0 -1px; }
 .wall a:hover .tin .base { box-shadow: 4px 6px 0 var(--shadow-hover); }
 /* the same foldable shut (`fold: closed`, a capture of the cover display): one slab at the capture's own shape, a phone's body
@@ -219,16 +221,17 @@ main { max-width: 72rem; margin: 0 auto; }
 .detail .mat:has(.pick.panel:checked) .screen::after { opacity: 0; transition-delay: 0s; }
 /* a foldable's open capture picked (`fold: true`): the frame gives way to the tin, a second object in the same grid cell, half
    open like a paint tin on a desk (lid up, base flat). The cut is the wall's rule at mat size (see .wall .tin): each half is a
-   box of aspect-ratio 2r holding the whole capture, the base's copy shifted up by half, so the seam is the capture's exact
-   middle. The two cross-fade over --morph; the tin is 65% of the stage's height wide, which is the phone's sizing trick */
+   box of aspect-ratio 2r holding a copy of the capture at that shape, object-position picking the top or bottom half, so the
+   seam is the capture's exact middle. The two cross-fade over --morph; the tin is 65% of the stage's height wide, which is
+   the phone's sizing trick */
 .detail .tin { grid-area: 1 / 1; --r: var(--shot); --pp: 0.3rem; display: flex; flex-direction: column; width: calc((100% / var(--shot) + 1.6rem + 4px) * 0.65); perspective: 1100px; opacity: 0; pointer-events: none; transition: opacity var(--morph) ease; }
 .detail .mat:has(.pick.fold:checked) .tin { opacity: 1; pointer-events: auto; }
 .detail .mat:has(.pick.fold:checked) .frame { opacity: 0; pointer-events: none; }
 .detail .tin .lid, .detail .tin .base { position: relative; box-sizing: content-box; aspect-ratio: calc(2 * var(--r)); overflow: hidden; border: 2px solid var(--rule); background: var(--bar); }
 .detail .tin .lid { padding: var(--pp) var(--pp) 0; border-bottom: 0; border-radius: 1.6rem 1.6rem 3px 3px; transform: rotateX(-24deg); transform-origin: bottom center; }
 .detail .tin .base { padding: 0 var(--pp) var(--pp); border-radius: 3px 3px 1.6rem 1.6rem; transform: rotateX(56deg); transform-origin: top center; box-shadow: 8px 10px 0 var(--shadow); }
-.detail .tin .cover { position: absolute; left: var(--pp); top: var(--pp); width: calc(100% - 2 * var(--pp)); height: auto; aspect-ratio: var(--r); object-fit: cover; object-position: center; border: 2px solid var(--rule); border-radius: 8% / 5.5%; opacity: 0; transition: opacity var(--morph) ease; }
-.detail .tin .base .cover { top: 0; translate: 0 -50%; }
+.detail .tin .cover { position: absolute; left: var(--pp); top: var(--pp); width: calc(100% - 2 * var(--pp)); height: auto; aspect-ratio: calc(2 * var(--r)); object-fit: cover; object-position: 50% 0%; border: 2px solid var(--rule); border-bottom: 0; border-radius: 8% 8% 0 0 / 11% 11% 0 0; opacity: 0; transition: opacity var(--morph) ease; }
+.detail .tin .base .cover { top: 0; object-position: 50% 100%; border-bottom: 2px solid var(--rule); border-top: 0; border-radius: 0 0 8% 8% / 0 0 11% 11%; }
 .detail .mat:has(.pick:nth-of-type(1):checked) .tin .s1,
 .detail .mat:has(.pick:nth-of-type(2):checked) .tin .s2,
 .detail .mat:has(.pick:nth-of-type(3):checked) .tin .s3,
