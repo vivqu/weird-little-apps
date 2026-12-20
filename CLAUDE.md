@@ -27,7 +27,7 @@ node scripts/social.mjs                              # after a build: recapture 
 
 ## Adding an app
 
-The step-by-step (screenshots, compression, alt text, research, created date, frame check) is `.claude/new-app.md`. One folder, `src/content/apps/<id>/`, holding `index.yaml` and up to four screenshots. The folder name is the URL (`/apps/<id>/`). Field reference with an example: `src/content/README.md`. How to capture and flag screenshots: `UPLOAD.md`. The build validates the entry and fails with the file and field named if something is off; it also logs entries without a screenshot. Order, accession numbers and phone-vs-browser framing are derived, never written. An entry with `hidden: true` is kept out of production builds but shown, tagged, on the dev server; unreviewed imports carry it until the curator has been through them.
+The step-by-step (screenshots, compression, alt text, research, created date, frame check) is `.claude/new-app.md`. One folder, `src/content/apps/<id>/`, holding `index.yaml` and up to four screenshots. The folder name is the URL (`/apps/<id>/`). Field reference with an example: `src/content/README.md`. How to capture and flag screenshots: `UPLOAD.md`. The build validates the entry and fails with the file and field named if something is off; it also logs entries without a screenshot. Order, accession numbers and phone-vs-browser framing are derived, never written; a foldable's framing (`fold: true` / `fold: closed`, the iPhone Duo) is the one written framing, since its shape matches an iPad's. An entry with `hidden: true` is kept out of production builds but shown, tagged, on the dev server; unreviewed imports carry it until the curator has been through them.
 
 ## Workflow
 

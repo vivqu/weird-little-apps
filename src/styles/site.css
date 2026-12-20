@@ -109,6 +109,24 @@ main { max-width: 72rem; margin: 0 auto; }
 .wall .phone.panel::before { content: none; }
 .wall .phone.panel .cover { border: 0; border-radius: calc(0.5rem - 2px); }
 .wall a:hover .phone { translate: 0 -1px; box-shadow: 4px 4px 0 var(--shadow-hover); }
+/* a foldable (`fold: true`, the iPhone Duo open): the paint-tin pose, lid up and base flat, standing in the phonebox. Each half
+   is a box twice as wide as tall relative to the capture (aspect-ratio 2r, r = the capture's own width / height, set on the
+   tin) holding the whole image at the half's width; the base's copy is shifted up by half its own height, so the seam is
+   exactly the middle of the capture at any size. Same ink and peach as the phone; no buttons or hinge marks (the phone has
+   none, and the Duo's hinge is a smooth spine on the back). Perspective is fixed: the tin is ~155px wide on the wall */
+.wall .tin { --pp: 0.18rem; display: flex; flex-direction: column; width: 52%; perspective: 760px; transform: rotate(var(--tilt, 2deg)); transition: translate .25s ease; }
+.wall .tin .lid, .wall .tin .base { position: relative; box-sizing: content-box; aspect-ratio: calc(2 * var(--r)); overflow: hidden; border: 2px solid var(--rule); background: var(--bar); }
+.wall .tin .lid { padding: var(--pp) var(--pp) 0; border-bottom: 0; border-radius: 1rem 1rem 2px 2px; transform: rotateX(-26deg); transform-origin: bottom center; }
+.wall .tin .base { padding: 0 var(--pp) var(--pp); border-radius: 2px 2px 1rem 1rem; transform: rotateX(58deg); transform-origin: top center; box-shadow: 4px 6px 0 var(--shadow); transition: box-shadow .25s ease; }
+.wall .tin .cover { position: absolute; left: var(--pp); top: var(--pp); width: calc(100% - 2 * var(--pp)); height: auto; aspect-ratio: var(--r); object-fit: cover; object-position: center; border: 1.5px solid var(--rule); border-radius: 8% / 5.5%; }
+.wall .tin .base .cover { top: 0; translate: 0 -50%; }
+.wall a:hover .tin { translate: 0 -1px; }
+.wall a:hover .tin .base { box-shadow: 4px 6px 0 var(--shadow-hover); }
+/* the same foldable shut (`fold: closed`, a capture of the cover display): one slab at the capture's own shape, a phone's body
+   with a flatter, squarer edge on the hinge side and a hole-punch camera top right where the phone has its island */
+.wall .phone.closed { width: auto; height: calc(100% - 2 * var(--pp)); aspect-ratio: var(--r); padding: 0.18rem 0.18rem 0.18rem 0.5rem; border-radius: 0.8rem 1.15rem 1.15rem 0.8rem; }
+.wall .phone.closed::before { top: 0.55rem; left: auto; right: 0.6rem; width: 0.36rem; translate: 0; border-radius: 50%; }
+.wall .phone.closed .cover { object-position: center; border-radius: 0.6rem 0.9rem 0.9rem 0.6rem; }
 /* a hidden entry (dev server / WLA_SHOW_HIDDEN only): a small dashed tag so it's obvious which ones aren't published */
 .draft { position: absolute; z-index: 3; top: -0.55rem; left: 0.6rem; display: inline-flex; align-items: center; gap: 0.35em; padding: 0.15rem 0.5rem 0.15rem 0.4rem; border-radius: 3px; background: var(--ink); font: 500 0.62rem var(--mono); letter-spacing: 0.1em; text-transform: uppercase; font-style: normal; color: var(--paper); transform: rotate(-3deg); }
 /* the little grey eye */
@@ -151,11 +169,11 @@ main { max-width: 72rem; margin: 0 auto; }
    inverting the sizer's sum above, so the screen below the title bar ends up at the capture's own aspect ratio.
    The ink edge is the same 2px border in both shapes, so the morph only thickens the peach body (padding) and rounds
    the corners; lines never change weight. The inner line is an overlay (.screen::before) whose edges travel, see below */
-.detail .frame { grid-area: 1 / 1; --r: var(--shot); display: flex; flex-direction: column; width: min(100%, calc(100% / var(--shot) * var(--r))); height: calc(1.6rem + 4px + ((100% - 1.6rem - 4px) * min(var(--shot), var(--r)) - 4px) / var(--r)); overflow: hidden; padding: 0; border: 2px solid var(--rule); border-radius: 5px; background: var(--bar); text-decoration: none; transition: width var(--morph) ease, height var(--morph) ease, border-radius var(--morph) ease, padding var(--morph) ease, border-width var(--morph) ease; }
-.detail .mat:has(.pick:nth-of-type(1):checked) .frame { --r: var(--r1); }
-.detail .mat:has(.pick:nth-of-type(2):checked) .frame { --r: var(--r2); }
-.detail .mat:has(.pick:nth-of-type(3):checked) .frame { --r: var(--r3); }
-.detail .mat:has(.pick:nth-of-type(4):checked) .frame { --r: var(--r4); }
+.detail .frame { grid-area: 1 / 1; --r: var(--shot); position: relative; display: flex; flex-direction: column; width: min(100%, calc(100% / var(--shot) * var(--r))); height: calc(1.6rem + 4px + ((100% - 1.6rem - 4px) * min(var(--shot), var(--r)) - 4px) / var(--r)); overflow: hidden; padding: 0; border: 2px solid var(--rule); border-radius: 5px; background: var(--bar); text-decoration: none; transition: width var(--morph) ease, height var(--morph) ease, border-radius var(--morph) ease, padding var(--morph) ease, border-width var(--morph) ease, opacity var(--morph) ease, box-shadow var(--morph) ease; }
+.detail .mat:has(.pick:nth-of-type(1):checked) :is(.frame, .tin) { --r: var(--r1); }
+.detail .mat:has(.pick:nth-of-type(2):checked) :is(.frame, .tin) { --r: var(--r2); }
+.detail .mat:has(.pick:nth-of-type(3):checked) :is(.frame, .tin) { --r: var(--r3); }
+.detail .mat:has(.pick:nth-of-type(4):checked) :is(.frame, .tin) { --r: var(--r4); }
 .detail .frame .bar { border-radius: 3px 3px 0 0; position: relative; flex: none; display: flex; align-items: center; gap: 0.25rem; height: 1.6rem; padding: 0 0.5rem; font-size: 0.7rem; background: var(--bar); transition: height var(--morph) ease; }
 /* the ruled lines are their own layer so they can fade with the dots and the url instead of riding the bar as it grows */
 .detail .frame .bar::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(180deg, transparent 0 3px, color-mix(in srgb, var(--rule) 22%, transparent) 3px 4px); transition: opacity calc(var(--morph) * 0.5) ease calc(var(--morph) * 0.5); }
@@ -199,6 +217,36 @@ main { max-width: 72rem; margin: 0 auto; }
 .detail .mat:has(.pick.panel:checked) .screen { border-radius: calc(0.8rem - 2px); }
 .detail .mat:has(.pick.panel:checked) .screen::before { opacity: 0; transition-delay: 0s; }
 .detail .mat:has(.pick.panel:checked) .screen::after { opacity: 0; transition-delay: 0s; }
+/* a foldable's open capture picked (`fold: true`): the frame gives way to the tin, a second object in the same grid cell, half
+   open like a paint tin on a desk (lid up, base flat). The cut is the wall's rule at mat size (see .wall .tin): each half is a
+   box of aspect-ratio 2r holding the whole capture, the base's copy shifted up by half, so the seam is the capture's exact
+   middle. The two cross-fade over --morph; the tin is 65% of the stage's height wide, which is the phone's sizing trick */
+.detail .tin { grid-area: 1 / 1; --r: var(--shot); --pp: 0.3rem; display: flex; flex-direction: column; width: calc((100% / var(--shot) + 1.6rem + 4px) * 0.65); perspective: 1100px; opacity: 0; pointer-events: none; transition: opacity var(--morph) ease; }
+.detail .mat:has(.pick.fold:checked) .tin { opacity: 1; pointer-events: auto; }
+.detail .mat:has(.pick.fold:checked) .frame { opacity: 0; pointer-events: none; }
+.detail .tin .lid, .detail .tin .base { position: relative; box-sizing: content-box; aspect-ratio: calc(2 * var(--r)); overflow: hidden; border: 2px solid var(--rule); background: var(--bar); }
+.detail .tin .lid { padding: var(--pp) var(--pp) 0; border-bottom: 0; border-radius: 1.6rem 1.6rem 3px 3px; transform: rotateX(-24deg); transform-origin: bottom center; }
+.detail .tin .base { padding: 0 var(--pp) var(--pp); border-radius: 3px 3px 1.6rem 1.6rem; transform: rotateX(56deg); transform-origin: top center; box-shadow: 8px 10px 0 var(--shadow); }
+.detail .tin .cover { position: absolute; left: var(--pp); top: var(--pp); width: calc(100% - 2 * var(--pp)); height: auto; aspect-ratio: var(--r); object-fit: cover; object-position: center; border: 2px solid var(--rule); border-radius: 8% / 5.5%; opacity: 0; transition: opacity var(--morph) ease; }
+.detail .tin .base .cover { top: 0; translate: 0 -50%; }
+.detail .mat:has(.pick:nth-of-type(1):checked) .tin .s1,
+.detail .mat:has(.pick:nth-of-type(2):checked) .tin .s2,
+.detail .mat:has(.pick:nth-of-type(3):checked) .tin .s3,
+.detail .mat:has(.pick:nth-of-type(4):checked) .tin .s4 { opacity: 1; }
+/* the same foldable shut (`fold: closed`): the frame as one slab at the capture's own shape (the Duo's cover display is about
+   1:1.45, one half of the inner screen). The phone's body and morph, with a flatter, squarer edge and a hairline on the hinge
+   side, a hole-punch camera top right in place of the island, and the tin's hard shadow so the two read as one object. The
+   frame also takes this shape, unseen, while an open capture is picked: so open ⇄ shut is a plain cross-fade with the slab
+   already in place, and a phone picked after the tin grows out of the slab rather than out of a window */
+.detail .mat:has(:is(.pick.closed, .pick.fold):checked) .frame { --pp: calc(0.3rem + 2px); box-sizing: content-box; width: calc((100% / var(--shot) + 1.6rem + 4px - 2 * var(--pp)) * var(--r)); height: calc(100% - 2 * var(--pp)); border-width: 2px; border-radius: 1.4rem 2.2rem 2.2rem 1.4rem; padding: 0.3rem 0.3rem 0.3rem 0.8rem; background: var(--bar); box-shadow: 8px 10px 0 var(--shadow); }
+.detail .mat:has(:is(.pick.closed, .pick.fold):checked) .bar { height: 0; overflow: hidden; }
+.detail .mat:has(:is(.pick.closed, .pick.fold):checked) .bar :is(i, em), .detail .mat:has(:is(.pick.closed, .pick.fold):checked) .bar::before { opacity: 0; transition: opacity calc(var(--morph) * 0.3) ease 0s; }
+.detail .mat:has(:is(.pick.closed, .pick.fold):checked) .screen { border-radius: 1rem 1.85rem 1.85rem 1rem; }
+.detail .mat:has(:is(.pick.closed, .pick.fold):checked) .screen::before { inset: 0; }
+.detail .mat:has(:is(.pick.closed, .pick.fold):checked) .screen .cover { object-position: center; }
+.detail .mat:has(:is(.pick.closed, .pick.fold):checked) .screen::after { opacity: 1; top: 1rem; left: auto; right: 1rem; width: 0.7rem; height: 0.7rem; translate: 0; border-radius: 50%; transition: opacity calc(var(--morph) * 0.4) ease calc(var(--morph) * 0.6); }
+.detail .frame::after { content: ''; position: absolute; left: 0.3rem; top: 1.5rem; bottom: 1.5rem; border-left: 1.5px solid color-mix(in srgb, var(--rule) 35%, transparent); opacity: 0; transition: opacity calc(var(--morph) * 0.3) ease; }
+.detail .mat:has(:is(.pick.closed, .pick.fold):checked) .frame::after { opacity: 1; transition: opacity calc(var(--morph) * 0.4) ease calc(var(--morph) * 0.6); }
 /* under the frame: caption line with the visit button on its right, thumbnails beneath. On a phone the
    button moves under the thumbnails (see the 48rem query), so it's last in the markup and pulled up here */
 .detail .below { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 1rem; margin-top: 0.5rem; }
@@ -213,6 +261,9 @@ main { max-width: 72rem; margin: 0 auto; }
 .detail .thumbs label:not(.tall) .cover { aspect-ratio: var(--r, var(--shot)); }
 .detail .thumbs label.tall .cover { aspect-ratio: 9 / 19.5; }
 .detail .thumbs label.bare { border-color: transparent; border-radius: 0.5rem; }
+.detail .thumbs label.fold { width: 2.8rem; border-radius: 0.3rem; } /* a foldable's capture at its own shape (the --r rule above) */
+.detail .thumbs label.closed { width: 2.8rem; border-left-width: 5px; border-radius: 0.25rem 0.4rem 0.4rem 0.25rem; } /* the shut slab: its spine is the thick side */
+.detail .thumbs :is(label.fold, label.closed) .cover { object-position: center; }
 .detail .thumbs label.bare .cover { mix-blend-mode: multiply; transform: scale(1.42); transform-origin: 50% 42%; }
 .detail .mat:has(.pick:nth-of-type(1):checked) .thumbs label:nth-child(1),
 .detail .mat:has(.pick:nth-of-type(2):checked) .thumbs label:nth-child(2),
@@ -395,6 +446,13 @@ footer.site .heart { color: var(--riso-pink); }
   .detail .mat:has(.pick.tall:checked) .frame { --pp: calc(0.2rem + 2px); border-radius: 1.5rem; padding: 0.2rem; }
   .detail .mat:has(.pick.tall:checked) .screen { border-radius: 1.25rem; }
   .detail .screen::after { top: 0.4rem; height: 0.6rem; }
+  .detail .thumbs :is(label.fold, label.closed) { width: 2.3rem; }
+  .detail .tin { --pp: 0.2rem; perspective: 700px; }
+  .detail .tin .lid { border-radius: 1rem 1rem 2px 2px; }
+  .detail .tin .base { border-radius: 2px 2px 1rem 1rem; box-shadow: 5px 6px 0 var(--shadow); }
+  .detail .mat:has(:is(.pick.closed, .pick.fold):checked) .frame { --pp: calc(0.2rem + 2px); border-radius: 0.9rem 1.5rem 1.5rem 0.9rem; padding: 0.2rem 0.2rem 0.2rem 0.6rem; box-shadow: 5px 6px 0 var(--shadow); }
+  .detail .mat:has(:is(.pick.closed, .pick.fold):checked) .screen { border-radius: 0.65rem 1.25rem 1.25rem 0.65rem; }
+  .detail .mat:has(:is(.pick.closed, .pick.fold):checked) .screen::after { top: 0.6rem; right: 0.6rem; width: 0.5rem; height: 0.5rem; }
   header.site { margin: 1.4rem auto 2.2rem; row-gap: 1.9rem; } /* breathing room between the subtitle and what follows */
   header.site .pager { margin-inline: auto; } /* detail page: newer / older centred under the title */
   header.site .side { align-items: flex-start; }

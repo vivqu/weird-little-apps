@@ -7,9 +7,11 @@ import { makeFixtures } from './fixtures';
 export const PER_PAGE = 24;
 
 export type Entry = CollectionEntry<'apps'>['data'];
-export type Shot = Entry['screenshots'][number] & {
+export type Shot = Omit<Entry['screenshots'][number], 'fold'> & {
   /** phone-shaped (taller than 1.6:1): shown in a drawn phone, or bare / as a panel when flagged */
   tall: boolean;
+  /** a foldable's capture (`fold:` in the entry): the open inner screen, shown as the half-open tin, or the cover display, shown as the shut slab */
+  fold?: 'open' | 'closed';
 };
 export interface App extends Omit<Entry, 'screenshots'> {
   id: string;
@@ -20,9 +22,11 @@ export interface App extends Omit<Entry, 'screenshots'> {
   index: number;
 }
 
-export function deriveShot(s: Entry['screenshots'][number]): Shot {
-  const tall = s.image.height / s.image.width > 1.6;
-  return { ...s, tall, bare: tall && s.bare, panel: tall && s.panel };
+export function deriveShot({ fold: flag, ...s }: Entry['screenshots'][number]): Shot {
+  const fold = flag === true ? 'open' : flag === 'closed' ? 'closed' : undefined;
+  // a foldable's capture is neither a window nor a phone, whatever its shape
+  const tall = !fold && s.image.height / s.image.width > 1.6;
+  return { ...s, tall, fold, bare: tall && s.bare, panel: tall && s.panel };
 }
 
 // `hidden: true` entries are left out of the build. The dev server shows them (marked), as does a local build with

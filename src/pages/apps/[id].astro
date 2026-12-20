@@ -1,8 +1,10 @@
 ---
 // One app. All screenshots share one static frame on the paper mat: hidden radio buttons pick the
 // capture (the thumbnails are their labels), the image cross-fades inside the frame, and the frame
-// morphs between window, phone and bare as the picked capture requires. No JS needed; the arrow
-// keys are a courtesy.
+// morphs between window, phone, bare and the shut foldable as the picked capture requires. A
+// foldable's open capture is the one exception: it is shown as a half-open tin (two halves of the
+// capture in perspective), a second object in the stage that cross-fades with the frame. No JS
+// needed; the arrow keys are a courtesy.
 import { Image, getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
@@ -37,12 +39,14 @@ const also = alsoLinks(app);
 // the window frame takes the shape of the app's own browser captures (the first landscape one), so a
 // Retina capture isn't cropped to 16:10; clamped so an odd capture can't make the frame a strip or a square
 const ratio = (s: (typeof shots)[number]) => Math.min(2, Math.max(4 / 3, s.image.width / s.image.height));
-const wide = shots.find((s) => !s.tall);
+const wide = shots.find((s) => !s.tall && !s.fold);
 const shot = wide ? ratio(wide) : 1.6; // the first landscape capture sizes the stage
 // a capture within 5% of the stage's shape uses the stage's shape (hand-taken Retina captures vary by a line or two, and a
 // frame that resizes between them is distracting; the cover's object-fit: cover absorbs the sliver). A real difference
 // (a 16:10 capture next to 1.76:1 ones) still gets its own shape, fitted inside the stage and centred
-const frameRatio = (s: (typeof shots)[number]) => (s.tall || Math.abs(ratio(s) / shot - 1) < 0.05 ? shot : ratio(s));
+// a foldable's capture keeps its own shape, unclamped: the tin's halves and the shut slab are cut from it
+const frameRatio = (s: (typeof shots)[number]) => (s.fold ? s.image.width / s.image.height : s.tall || Math.abs(ratio(s) / shot - 1) < 0.05 ? shot : ratio(s));
+const tin = shots.some((s) => s.fold === 'open');
 const matVars = [`--shot: ${shot.toFixed(4)}`, ...shots.map((s, j) => `--r${j + 1}: ${frameRatio(s).toFixed(4)}`)].join('; ');
 // an embedded quote's blockquote needs an id (the provider's script finds it by id to remove it once
 // its iframe is ready) and an inline width (the script copies the inline style onto the iframe)
@@ -70,7 +74,7 @@ const image = card && { src: card.src, width: Number(card.attributes.width), hei
           {app.hidden && <i class="draft">hidden</i>}
           {shots.map((s, j) => (
             <input
-              class:list={['pick', { tall: s.tall, bare: s.bare, panel: s.panel }]}
+              class:list={['pick', { tall: s.tall, bare: s.bare, panel: s.panel, fold: s.fold === 'open', closed: s.fold === 'closed' }]}
               type="radio"
               name="shot"
               id={pickId(j)}
@@ -85,6 +89,18 @@ const image = card && { src: card.src, width: Number(card.attributes.width), hei
                 {shots.map((s, j) => <Image class="cover" src={s.image} alt={s.alt} loading={j === 0 ? 'eager' : 'lazy'} />)}
               </span>
             </a>
+            {tin && (
+              /* the half-open tin: the open captures again, each cut in two (lid and base show the top and bottom half of the same
+                 image; `--r` is the picked capture's shape). It stands in for the frame, which keeps the alt text, so this copy is
+                 hidden from assistive tech */
+              <a class="tin" href={buttons[0].go} aria-hidden="true" tabindex="-1">
+                {['lid', 'base'].map((half) => (
+                  <span class={half}>
+                    {shots.map((s, j) => s.fold === 'open' && <Image class={`cover s${j + 1}`} src={s.image} alt="" loading={j === 0 ? 'eager' : 'lazy'} />)}
+                  </span>
+                ))}
+              </a>
+            )}
           </div>
           <div class="below">
             <div class="caps">
@@ -95,7 +111,7 @@ const image = card && { src: card.src, width: Number(card.attributes.width), hei
             {many && (
               <div class="thumbs">
                 {shots.map((s, j) => (
-                  <label for={pickId(j)} class:list={{ tall: s.tall, bare: s.bare }} style={!s.tall && `--r: ${frameRatio(s).toFixed(4)}`}>
+                  <label for={pickId(j)} class:list={{ tall: s.tall, bare: s.bare, fold: s.fold === 'open', closed: s.fold === 'closed' }} style={!s.tall && `--r: ${frameRatio(s).toFixed(4)}`}>
                     <Image class="cover" src={s.image} alt="" width={200} />
                   </label>
                 ))}

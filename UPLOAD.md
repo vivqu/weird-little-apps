@@ -5,12 +5,13 @@ prototyping the index and detail pages (2026-09-20) and the pages implement them
 `.claude/registry-plan.md`). Screenshots live in the entry folder, `src/content/apps/<id>/`, and are
 listed under `screenshots:` in its `index.yaml`.
 
-Every screenshot is one of two kinds, and the kind decides the frame it is shown in.
+Every screenshot is one of three kinds, and the kind decides the frame it is shown in.
 
 | Kind | What it is | Shown as |
 |---|---|---|
 | Browser | a wide capture of a website | a retro browser window: title bar with the app's domain, capture cropped from the top left |
 | Mobile | a phone-shaped image of an iOS or Android app | a phone: our drawn iPhone-style frame, or the image on its own if it already contains a device |
+| Foldable | a capture from a foldable (the iPhone Duo), flagged `fold` | open: a half-open tin, lid up and base flat, the capture cut at its middle; closed: the shut slab |
 
 The first screenshot in an entry is the cover. It appears on the index (screenshot wall) and as the
 opening image on the detail page. Up to 4 screenshots per app.
@@ -35,6 +36,26 @@ opening image on the detail page. Up to 4 screenshots per app.
   - `node scripts/bezel.mjs src/content/apps/<id>/*.jpg` tells you which images to flag: it takes the corner colour as the background, then on five horizontal scan lines finds where the row leaves that background. A rendered device gives left and right edges that are inset, mirror each other, and sit at the same x on every line. Checked against the 43 seed apps: it flags Grug's three device renders and nothing else. (It's a script rather than a build step because Astro hands the build image dimensions but not pixels.)
 - **Store marketing panels get a thin border, not a phone.** A panel is a headline over a device on a full-bleed colour (Heliophilia, Lightpage, Cat Collector). Putting it in our drawn phone gives a phone inside a phone, and the bezel heuristic does not catch it, so flag it by hand with `panel: true`. It is shown as it is, phone-shaped, with a 2px ink edge and slightly rounded corners, plus the usual hard shadow on the index.
 
+## Foldable screenshots
+
+- **The flag is written, not derived.** The iPhone Duo's open screen is 1878×2670 and its cover display 1398×2034, both about
+  1:1.45, and an iPad portrait is 1:1.33: the shape can't tell them apart, so a foldable's capture carries `fold: true` (the
+  open inner screen) or `fold: closed` (the cover display). Without the flag a Duo capture falls in the gap between the window
+  band and phone-shaped and is shown as a cropped 4:3 window.
+- **Open: the tin, half open.** The lid stands up and the base lies flat, meeting at the fold, in the same ink line and peach body
+  as the drawn phone. The halves are cut at exactly 50% of the image (each half is a box of aspect-ratio 2 × the capture's
+  width / height holding the whole image, the base's copy shifted up by half), so an app that puts its own hinge across the
+  middle, as AltoPaint does, lands it on the seam. No hinge marks and no buttons: the Duo's hinge is a smooth spine on the
+  back, and the drawn phone leaves its buttons off too.
+- **Closed: the shut slab.** One body at the capture's own shape, a flatter, squarer edge with a hairline on the hinge side, a
+  hole-punch camera top right where the phone has its island, and the tin's hard shadow. It is the same width as the open
+  tin, since the cover is one half of the inner screen.
+- **Capture the open screen as the app holds it.** AltoPaint opens its tin across a horizontal fold (canvas above, pigments
+  below); a book-style app would fold vertically. The cut is always across the middle of the image's height, so a vertical fold
+  needs the capture rotated the way the device is held, hinge horizontal. Store listing images are fine here as anywhere;
+  a cover-display capture is phone-ish in use but keep it at the cover's own 1:1.45.
+- Design record: the Design canvas linked from `.claude/PLAN.md` → Foldables.
+
 ## How they are shown
 
 - **Index (screenshot wall).** Browser covers sit in small windows; a mobile cover is a small phone standing in the same space. The compact (ledger) view shows no screenshots at all.
@@ -52,5 +73,6 @@ opening image on the detail page. Up to 4 screenshots per app.
 | `taken` | optional capture date |
 | `bare` | `true` when a phone-shaped image already contains a rendered device, so it is shown without the drawn phone |
 | `panel` | `true` for a store marketing panel |
+| `fold` | `true` for a foldable's open inner screen (the half-open tin), `closed` for its cover display (the shut slab) |
 
 Size budget: up to 4 per app, 1600px wide at most, around 150 KB each as stored. The build converts every image to webp at the sizes the pages use (about 100 KB published per screenshot across all sizes; measured in `.claude/registry-plan.md`), so what matters is the stored original.

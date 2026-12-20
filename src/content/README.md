@@ -73,12 +73,14 @@ Optional:
   - `bare: true`: the image already contains a rendered phone, so it's shown bare rather than inside a drawn one
     - store marketing images often do; `node scripts/bezel.mjs <images>` tells you
   - `panel: true`: a store marketing panel (headline over a device on a full-bleed colour); shown with a thin border, no drawn phone
+  - `fold: true`: a capture of a foldable's open inner screen (the iPhone Duo's is about 1:1.45); shown as a half-open tin, lid up and base flat, cut at the exact middle of the image. `fold: closed`: a capture of its cover display (the same shape, one half of the inner screen); shown as the shut slab. Written, never derived: open, closed and an iPad portrait all share the shape
   - the first screenshot is the cover on the index; an app without any gets a "no picture yet" card
-  - phone-shaped (taller than 1.6:1) is detected from the image; `bare` and `panel` only matter on those
+  - phone-shaped (taller than 1.6:1) is detected from the image; `bare` and `panel` only matter on those; a `fold` capture is neither a window nor a phone, whatever its shape
   - capture rules and sizes: `UPLOAD.md` at the repo root
 
 Derived, never written: index position, accession number (`2026.0012`: year collected, then order
-within that year), the title-bar domain, the visit button's label, link labels, phone vs browser framing.
+within that year), the title-bar domain, the visit button's label, link labels, phone vs browser framing (a foldable's is
+the one framing that is written, as `fold`).
 
 Example:
 

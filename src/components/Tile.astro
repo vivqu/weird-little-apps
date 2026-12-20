@@ -1,6 +1,6 @@
 ---
-// One tile on the screenshot wall: the cover in a mini window (or a drawn phone, or bare, as the
-// capture requires), then name, tagline and maker.
+// One tile on the screenshot wall: the cover in a mini window (or a drawn phone, or bare, or a
+// foldable's tin, as the capture requires), then name, tagline and maker.
 import { Image } from 'astro:assets';
 import { domain, makers, nameParts, type App } from '../lib/apps';
 
@@ -12,16 +12,26 @@ const shot = app.shots[0];
 // hand-placed: each phone leans its own way, picked from the app's id so it keeps its lean wherever it lands on the wall
 const TILTS = [2, -2.5, 3.5, -1.5, 2.5, -3, 1.5, -2];
 const tilt = TILTS[[...app.id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 9973, 7) % TILTS.length];
+// a foldable's capture keeps its own shape (about 1:1.45 for the iPhone Duo, open or closed); the tin's halves are cut from it
+const ratio = shot && (shot.image.width / shot.image.height).toFixed(4);
+const standing = shot?.tall || shot?.fold; // a phone-shaped or foldable cover stands in the phonebox
 ---
 
 <li class:list={{ hidden: app.hidden }}>
   <a href={`/apps/${app.id}/`}>
-    {app.hidden && !shot?.tall && <i class="draft">hidden</i>}
-    {shot?.tall ? (
+    {app.hidden && !standing && <i class="draft">hidden</i>}
+    {standing ? (
       <span class="phonebox">
-        <span class:list={['phone', { bare: shot.bare, panel: shot.panel }]} style={`--tilt: ${tilt}deg`}>
-          <Image class="cover" src={shot.image} alt={shot.alt} width={320} />
-        </span>
+        {shot.fold === 'open' ? (
+          <span class="tin" style={`--tilt: ${tilt}deg; --r: ${ratio}`}>
+            <span class="lid"><Image class="cover" src={shot.image} alt={shot.alt} width={320} /></span>
+            <span class="base" aria-hidden="true"><Image class="cover" src={shot.image} alt="" width={320} /></span>
+          </span>
+        ) : (
+          <span class:list={['phone', { bare: shot.bare, panel: shot.panel, closed: shot.fold === 'closed' }]} style={`--tilt: ${tilt}deg; --r: ${ratio}`}>
+            <Image class="cover" src={shot.image} alt={shot.alt} width={320} />
+          </span>
+        )}
         {app.hidden && <i class="draft">hidden</i>}
       </span>
     ) : (

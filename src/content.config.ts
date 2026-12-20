@@ -101,6 +101,10 @@ const apps = defineCollection({
             // device, so it is shown bare. `panel`: a store marketing panel. Neither gets our drawn phone.
             bare: z.boolean().optional(),
             panel: z.boolean().optional(),
+            // a foldable (the iPhone Duo): `true` for a capture of the open inner screen, shown as the half-open tin;
+            // `closed` for one of the cover display, shown as the shut slab. Written, not derived: open and closed are
+            // both about 1:1.45, as is an iPad portrait, so the shape can't tell them apart
+            fold: z.union([z.literal(true), z.literal('closed')]).optional(),
           }),
         )
         .max(4)

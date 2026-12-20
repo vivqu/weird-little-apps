@@ -38,7 +38,7 @@ function words(a: App) {
 async function item(a: App, site: URL, pubDate: Date) {
   const link = new URL(`/apps/${a.id}/`, site).href;
   const entry = `${link}?ref=feed`;
-  const cover = a.shots.find((s) => !s.tall) ?? a.shots[0];
+  const cover = a.shots.find((s) => !s.tall && !s.fold) ?? a.shots[0];
   const card = cover && (await getImage({ src: cover.image, width: Math.min(1200, cover.image.width), format: 'jpg' }));
   const content = [
     card && `<p><a href="${entry}"><img src="${new URL(card.src, site).href}" alt="${esc(cover.alt)}" width="${card.attributes.width}" height="${card.attributes.height}"></a></p>`,
