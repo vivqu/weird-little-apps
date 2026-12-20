@@ -113,8 +113,7 @@ main { max-width: 72rem; margin: 0 auto; }
    is a box twice as wide as tall relative to the capture (aspect-ratio 2r, r = the capture's own width / height, set on the
    tin) holding a copy of the image at the same shape, which picks its half with object-position (top for the lid, bottom
    for the base), so the seam is exactly the middle of the capture at any size. The halves are cut by the images themselves
-   rather than by overflow and a shift, so a DOM rasterizer that reads boxes and object-fit but not clipping (Destroy Any
-   Website) still draws each half with its own half. Same ink and peach as the phone; no buttons or hinge marks (the phone
+   rather than by overflow and a shift, so a DOM rasterizer that reads boxes and object-fit but not clipping still draws each half with its own half. Same ink and peach as the phone; no buttons or hinge marks (the phone
    has none, and the Duo's hinge is a smooth spine on the back). Perspective is fixed: the tin is ~155px wide on the wall */
 .wall .tin { --pp: 0.18rem; display: flex; flex-direction: column; width: 52%; perspective: 760px; transform: rotate(var(--tilt, 2deg)); transition: translate .25s ease; }
 .wall .tin .lid, .wall .tin .base { position: relative; box-sizing: content-box; aspect-ratio: calc(2 * var(--r)); overflow: hidden; border: 2px solid var(--rule); background: var(--bar); }
@@ -124,6 +123,17 @@ main { max-width: 72rem; margin: 0 auto; }
 .wall .tin .base .cover { top: 0; object-position: 50% 100%; border-bottom: 1.5px solid var(--rule); border-top: 0; border-radius: 0 0 8% 8% / 0 0 11% 11%; }
 .wall a:hover .tin { translate: 0 -1px; }
 .wall a:hover .tin .base { box-shadow: 4px 6px 0 var(--shadow-hover); }
+/* the same tin for websites that can't load css transforms: a page rasterizer that reads boxes, images and object-fit
+   but flattens every transform to its bounding box turns the pose into two misaligned slabs. Such a reader proxies the
+   page's images through its own host, which is the one thing the page can see from inside a sandboxed, script-less
+   iframe: a tin whose captures load from that host is drawn as one flat open phone, lid over base, as tall as the box
+   allows, with no lean (a leaning box is flattened to its bounding box too, so the halves would step). The body, ink
+   line, corners and shadow move from the halves to the tin itself: such a reader rounds a box's corners only when its
+   border is the same on all four sides, and each half drops its hinge side. `?flat` on any url previews it in a normal
+   browser: Base.astro puts the class on <html>. The site keeps the pose */
+.wall .tin:is(:has(.cover[src^="https://destroy.spritefusion.com/"]), html.flat *) { box-sizing: content-box; width: auto; height: calc(100% - 0.5rem - 2 * var(--pp) - 4px); aspect-ratio: var(--r); perspective: none; transform: none; padding: var(--pp); border: 2px solid var(--rule); border-radius: 1rem; background: var(--bar); box-shadow: 4px 6px 0 var(--shadow); }
+.wall .tin:is(:has(.cover[src^="https://destroy.spritefusion.com/"]), html.flat *) :is(.lid, .base) { transform: none; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.wall .tin:is(:has(.cover[src^="https://destroy.spritefusion.com/"]), html.flat *) .cover { left: 0; top: 0; width: 100%; }
 /* the same foldable shut (`fold: closed`, a capture of the cover display): one slab at the capture's own shape, a phone's body
    with a flatter, squarer edge on the hinge side and a hole-punch camera top right where the phone has its island */
 .wall .phone.closed { width: auto; height: calc(100% - 2 * var(--pp)); aspect-ratio: var(--r); padding: 0.18rem 0.18rem 0.18rem 0.5rem; border-radius: 0.8rem 1.15rem 1.15rem 0.8rem; }
@@ -232,6 +242,11 @@ main { max-width: 72rem; margin: 0 auto; }
 .detail .tin .base { padding: 0 var(--pp) var(--pp); border-radius: 3px 3px 1.6rem 1.6rem; transform: rotateX(56deg); transform-origin: top center; box-shadow: 8px 10px 0 var(--shadow); }
 .detail .tin .cover { position: absolute; left: var(--pp); top: var(--pp); width: calc(100% - 2 * var(--pp)); height: auto; aspect-ratio: calc(2 * var(--r)); object-fit: cover; object-position: 50% 0%; border: 2px solid var(--rule); border-bottom: 0; border-radius: 8% 8% 0 0 / 11% 11% 0 0; opacity: 0; transition: opacity var(--morph) ease; }
 .detail .tin .base .cover { top: 0; object-position: 50% 100%; border-bottom: 2px solid var(--rule); border-top: 0; border-radius: 0 0 8% 8% / 0 0 11% 11%; }
+/* for websites that can't load css transforms the tin goes flat, as on the wall (see .wall .tin), and the mat loses its lean */
+.detail .mat:is(:has(.cover[src^="https://destroy.spritefusion.com/"]), html.flat *) { transform: none; }
+.detail .tin:is(:has(.cover[src^="https://destroy.spritefusion.com/"]), html.flat *) { box-sizing: content-box; width: auto; height: calc(100% - 0.8rem - 2 * var(--pp) - 4px); aspect-ratio: var(--r); perspective: none; padding: var(--pp); border: 2px solid var(--rule); border-radius: 1.6rem; background: var(--bar); box-shadow: 8px 10px 0 var(--shadow); }
+.detail .tin:is(:has(.cover[src^="https://destroy.spritefusion.com/"]), html.flat *) :is(.lid, .base) { transform: none; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.detail .tin:is(:has(.cover[src^="https://destroy.spritefusion.com/"]), html.flat *) .cover { left: 0; top: 0; width: 100%; }
 .detail .mat:has(.pick:nth-of-type(1):checked) .tin .s1,
 .detail .mat:has(.pick:nth-of-type(2):checked) .tin .s2,
 .detail .mat:has(.pick:nth-of-type(3):checked) .tin .s3,

@@ -41,7 +41,7 @@ The step-by-step (screenshots, compression, alt text, research, created date, fr
 - **Stale dev content.** After changing `src/content.config.ts` (a new field, a new collection), the running dev server keeps its old parsed entries and new fields don't show up. Fix: `npx astro dev stop && rm -f .astro/data-store.json && npx astro dev`. The build is unaffected.
 - **Stale dev CSS.** The dev server can keep serving an old `<style>` block after an edit (HTML updates, CSS doesn't). If a style change doesn't appear, restart with `npx astro dev stop && npx astro dev` before debugging the CSS, and tell the user to hard-refresh.
 - **Content is config.** Adding an app must never require code changes; it's one YAML file plus an optional screenshot. If a feature would break that, rethink it. Site-wide words (subtitle, lede, motto, the about page's status and next lines) live in `src/content/site.yaml`, not in templates.
-- **Keep it small.** No third-party integrations or frameworks unless the plan actually calls for them (`@astrojs/rss`, Astro's own package, builds `/feed.xml`). Client JS is allowed when a feature needs it (a client-side library for search, say), but every page must still work without it. Today it is small and inline: eight lines on the detail page (arrow-key paging), the suggest page's submit handler (posts the postcard in the background and locks it with a postmark; the form works without it) and the counting pixel's few lines (adds the referrer, screen size and query string; a `<noscript>` image counts the view without them). The only integration is the inline image-pruning hook in `astro.config.mjs`. The one exception is embeds: a quote with `embed: true` loads the Threads, X or Bluesky embed script on that detail page only, on viewports of 616px and up, with the quote text as the fallback; for a YouTube url it renders the player as a plain iframe instead.
+- **Keep it small.** No third-party integrations or frameworks unless the plan actually calls for them (`@astrojs/rss`, Astro's own package, builds `/feed.xml`). Client JS is allowed when a feature needs it (a client-side library for search, say), but every page must still work without it. Today it is small and inline: eight lines on the detail page (arrow-key paging), the suggest page's submit handler (posts the postcard in the background and locks it with a postmark; the form works without it) and the counting pixel's few lines (adds the referrer, screen size and query string; a `<noscript>` image counts the view without them). Plus one line in `Base.astro` that turns `?flat` on any url into an `html.flat` class, a preview of the flat foldable frame that readers without css transforms get (`.wall .tin` in site.css). The only integration is the inline image-pruning hook in `astro.config.mjs`. The one exception is embeds: a quote with `embed: true` loads the Threads, X or Bluesky embed script on that detail page only, on viewports of 616px and up, with the quote text as the fallback; for a YouTube url it renders the player as a plain iframe instead.
 - **No third-party requests at runtime.** Fonts are self-hosted in `public/fonts/` and preloaded with `font-display: block` so text never flashes in a fallback face. Don't add Google Fonts `<link>`s back. Post embeds (above), the suggest page's submit (a POST to the Apps Script endpoint in `site.yaml`, only when the visitor presses send) and the counting pixel (a 1×1 GIF from the GoatCounter site in `site.yaml`, on every page, production builds only, with the referrer attached by a few inline lines; the visit buttons go through a counted `/go/<id>/` hop; `.claude/ANALYTICS.md`) are the only exceptions.
 
 ## Screenshots
@@ -75,6 +75,25 @@ thinning and the corners rounding, the title bar's lines / dots / url fading in 
 in last, and the capture cropped from its centre while the shape is wrong for it. To watch it live, in the browser
 console: `document.documentElement.style.setProperty('--morph', '3s')`. BingeBrowse is the test entry (three window
 captures and one phone capture).
+
+**A new frame that uses transforms needs a flat fallback.** Some readers redraw the page from its DOM and can't load css
+transforms (a page rasterizer in a sandboxed, script-less iframe; the foldable tin was the first frame they broke). When
+a new form factor on the registry tile or the detail page uses `transform` or `perspective` for its shape (not just the
+shared lean), give it a flat mode next to the tin's (`.wall .tin:is(:has(.cover[src^="…"]), html.flat *)` in site.css)
+and build that mode to these rules, each learned from a broken render:
+
+- **No transform at all**, on the frame or its parts: `rotateX`, `perspective` and the 2D lean are all flattened to the
+  element's bounding box, so parts that were aligned come out different widths or stepped sideways. On the detail page
+  the mat's lean goes too.
+- **Cut an image with the image**, never with a parent's `overflow` plus a shift: give the `<img>` the box of the part it
+  shows and pick the part with `object-fit: cover` and a percentage `object-position` (keywords read as 0).
+- **One element carries the body**: background, border, `border-radius` and shadow all on a single box, with the same
+  border width and colour on all four sides. A box with one side's border dropped gets square corners.
+- **The site keeps its pose.** The flat rules live only under the `:is(…)` hook; a plain build must not change.
+
+To test: add `?flat` (or `?flat=true`) to any url on the dev server or a build, e.g. `/?flat` and `/apps/altopaint/?flat`
+(`node scripts/screenshot.mjs "/?flat" --dist dist-dev`). The frame should be one aligned, rounded object, and the same
+url without `?flat` should be pixel-identical to before the change. `.claude/PLAN.md` → Foldables has the history.
 
 ## Style direction
 
