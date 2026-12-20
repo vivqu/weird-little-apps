@@ -1,0 +1,55 @@
+name: AltoPaint
+tagline: painting in your pocket
+url: https://apps.apple.com/app/id6825181273
+form_factor: ios
+by:
+  - name: Eric Kunz
+    url: https://highlinelabs.co
+why: a little app that takes huge advantage of the duo's form factor. it really does feel like altoid tin painting!
+collected: 2026-12-19T10:33:06Z
+
+created: 2026-10-23
+price: $5.99
+links:
+  - { label: website, url: https://altopaint.app }
+  - { label: press kit, url: https://altopaint.app/press/ }
+quotes:
+  - text: The tin opens across the middle of the screen, right where the Duo folds, so a half-open Duo holds the canvas up like the lid of a tin, with the paints and tray lying flat below. It works just as well on any iPhone or iPad, with the tin filling the screen.
+    url: https://altopaint.app/press/
+    date: 2026-10-21
+  - text: AltoPaint has the most realistic water/spirits dipper cup for cleaning your paintbrush.
+    url: https://www.threads.com/@ericjkunz/post/DgZ52JYiWkd
+    date: 2026-12-01
+    embed: true
+    media: True
+  - text: Like real paint, AltoPaint has no undo. Paint over it, scrape it back with the knife, or let it dry and work on top. Nothing is ever ruined; it just becomes part of the painting.
+    url: https://altopaint.app/press/
+    date: 2026-10-21
+
+recs:
+  - { title: AltoPaint Turns iPhone Duo into a Pocket Paint Tin, url: https://www.ithinkdiff.com/altopaint-paint-app-iphone-duo-ipad/, by: iThinkDifferent, date: 2026-10-23 }
+  - { title: iPhone Duo Is Making Phones Fun Again With These 8 Quirky Apps, url: https://phandroid.com/2026/10/26/iphone-duo-is-making-phones-fun-again-with-these-8-quirky-apps/, by: Phandroid, date: 2026-10-26 }
+  - { title: iPhone Duo Apps Bring Back Skeuomorphic Design in a New Form, url: https://www.ithinkdiff.com/iphone-duo-skeuomorphic-design-apps/, by: iThinkDifferent, date: 2026-11-03 }
+  - { title: "More Fun iPhone Duo Apps: 30 New Picks to Try", url: https://www.macrumors.com/2026/11/06/iphone-duo-app-suggestions/, by: MacRumors, date: 2026-11-06 }
+
+screenshots:
+  - image: ./duo.jpg
+    alt: a lake landscape of clouds, trees and blue water painted in thick strokes in the lid, ten pigments and smeared mixes of blue and green on the palette in the base
+    caption: a masterpiece
+    fold: true
+    taken: 2026-12-20
+  - image: ./start-paint.jpg
+    alt: a blank white canvas in the lid, a row of ten fresh dabs of pigment and a dish of mineral spirits on the clean palette below
+    caption: start painting
+    fold: true
+    taken: 2026-12-20
+  - image: ./duo-front.jpg
+    alt: the lake painting stacked over the smeared palette on the closed duo's front display, the brush tools in a row across the paint
+    caption: tin on the front
+    fold: closed
+    taken: 2026-12-20
+  - image: ./duo-share.jpg
+    alt: the more menu open over the palette, listing about altopaint, share, lock rotation, change mineral spirits, wipe palette and new painting
+    caption: sharing
+    fold: true
+    taken: 2026-12-20
