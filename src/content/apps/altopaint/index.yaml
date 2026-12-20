@@ -25,6 +25,11 @@ quotes:
   - text: Like real paint, AltoPaint has no undo. Paint over it, scrape it back with the knife, or let it dry and work on top. Nothing is ever ruined; it just becomes part of the painting.
     url: https://altopaint.app/press/
     date: 2026-10-21
+  - text: "Also, #2 in Graphics & Design?!"
+    url: https://www.threads.com/@ericjkunz/post/DfPTQqClNab
+    date: 2026-11-01
+    embed: true
+    media: true
 
 recs:
   - { title: AltoPaint Turns iPhone Duo into a Pocket Paint Tin, url: https://www.ithinkdiff.com/altopaint-paint-app-iphone-duo-ipad/, by: iThinkDifferent, date: 2026-10-23 }
