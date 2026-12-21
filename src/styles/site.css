@@ -114,8 +114,11 @@ main { max-width: 72rem; margin: 0 auto; }
    tin) holding a copy of the image at the same shape, which picks its half with object-position (top for the lid, bottom
    for the base), so the seam is exactly the middle of the capture at any size. The halves are cut by the images themselves
    rather than by overflow and a shift, so a DOM rasterizer that reads boxes and object-fit but not clipping still draws each half with its own half. Same ink and peach as the phone; no buttons or hinge marks (the phone
-   has none, and the Duo's hinge is a smooth spine on the back). Perspective is fixed: the tin is ~155px wide on the wall */
-.wall .tin { --pp: 0.18rem; display: flex; flex-direction: column; width: 52%; perspective: 760px; transform: rotate(var(--tilt, 2deg)); transition: translate .25s ease; }
+   has none, and the Duo's hinge is a smooth spine on the back). Perspective is fixed: the tin is ~155px wide on the wall.
+   The negative margins: the halves are foreshortened, so the tin's layout box (0.52 / r of the phonebox's width) is taller
+   than the tin looks and taller than the phonebox, which would grow to hold it and push the name below its row. They take
+   16% back (of the phonebox's width, as margin percentages are) and, being uneven, set the drawn tin in the middle */
+.wall .tin { --pp: 0.18rem; display: flex; flex-direction: column; width: 52%; margin-block: -2% -14%; perspective: 760px; transform: rotate(var(--tilt, 2deg)); transition: translate .25s ease; }
 .wall .tin .lid, .wall .tin .base { position: relative; box-sizing: content-box; aspect-ratio: calc(2 * var(--r)); overflow: hidden; border: 2px solid var(--rule); background: var(--bar); }
 .wall .tin .lid { padding: var(--pp) var(--pp) 0; border-bottom: 0; border-radius: 1rem 1rem 2px 2px; transform: rotateX(-26deg); transform-origin: bottom center; }
 .wall .tin .base { padding: 0 var(--pp) var(--pp); border-radius: 2px 2px 1rem 1rem; transform: rotateX(58deg); transform-origin: top center; box-shadow: 4px 6px 0 var(--shadow); transition: box-shadow .25s ease; }
@@ -131,7 +134,7 @@ main { max-width: 72rem; margin: 0 auto; }
    line, corners and shadow move from the halves to the tin itself: such a reader rounds a box's corners only when its
    border is the same on all four sides, and each half drops its hinge side. `?flat` on any url previews it in a normal
    browser: Base.astro puts the class on <html>. The site keeps the pose */
-.wall .tin:is(:has(.cover[src^="https://destroy.spritefusion.com/"]), html.flat *) { box-sizing: content-box; width: auto; height: calc(100% - 0.5rem - 2 * var(--pp) - 4px); aspect-ratio: var(--r); perspective: none; transform: none; padding: var(--pp); border: 2px solid var(--rule); border-radius: 1rem; background: var(--bar); box-shadow: 4px 6px 0 var(--shadow); }
+.wall .tin:is(:has(.cover[src^="https://destroy.spritefusion.com/"]), html.flat *) { box-sizing: content-box; width: auto; margin-block: 0; height: calc(100% - 0.5rem - 2 * var(--pp) - 4px); aspect-ratio: var(--r); perspective: none; transform: none; padding: var(--pp); border: 2px solid var(--rule); border-radius: 1rem; background: var(--bar); box-shadow: 4px 6px 0 var(--shadow); }
 .wall .tin:is(:has(.cover[src^="https://destroy.spritefusion.com/"]), html.flat *) :is(.lid, .base) { transform: none; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
 .wall .tin:is(:has(.cover[src^="https://destroy.spritefusion.com/"]), html.flat *) .cover { left: 0; top: 0; width: 100%; }
 /* the same foldable shut (`fold: closed`, a capture of the cover display): one slab at the capture's own shape, a phone's body
