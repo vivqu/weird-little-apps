@@ -1,0 +1,58 @@
+name: Destroy Any Website
+tagline: break the web
+url: https://destroy.spritefusion.com/
+form_factor: web
+by:
+  - name: Hugo Duprez
+    url: https://www.hugoduprez.com/
+why: this is the best version of a digital rage room i've ever seen 💣💥
+collected: 2026-12-20T08:53:53Z
+
+created: 2026-09-28
+links:
+  - { label: about, url: https://destroy.spritefusion.com/about }
+  - { label: writeup, url: https://www.spritefusion.com/blog/pixel-art-rendering-trick-for-a-90s-look }
+quotes:
+  - text: |-
+      On September 28th, I released a web game called "Destroy Any Website" where you can smash web pages with a stickman and funny weapons. It's not a new genre. There are plenty of old-school desktop destroyer games, but this is my take on it!
+    url: https://www.spritefusion.com/blog/pixel-art-rendering-trick-for-a-90s-look
+    date: 2026-10-05
+  - text: |-
+      Destroy any website with a stickman.
+
+      Have fun: https://destroy.spritefusion.com
+    url: https://x.com/HugoDuprez/status/2104579137575018827
+    date: 2026-09-28
+    embed: true
+    media: true
+  - text: The trick is to render your pixel art (sprites, VFX, anything pixel art) onto a separate layer at a lower resolution, and stack it on your high-resolution layer. Which gives us a true, crisp pixel art look over a high-res background, giving that sweet ’90s look!
+    url: https://www.spritefusion.com/blog/pixel-art-rendering-trick-for-a-90s-look
+    date: 2026-10-05
+
+recs:
+  - { title: "Show HN: Destroy Any Website with Stickman", url: https://news.ycombinator.com/item?id=49880601, by: Hacker News, date: 2026-09-28 }
+  - { title: This browser game lets you destroy any website as a stick figure, url: https://www.dexerto.com/gaming/this-browser-game-lets-you-destroy-any-website-as-a-stick-figure-3413214/, by: Dexerto, date: 2026-09-28 }
+  - { title: Destroy Any Annoying Webpage in This Chaotic 90s-Inspired Browser Game, url: https://80.lv/articles/destroy-any-annoying-webpage-in-this-chaotic-90s-inspired-browser-game/, by: 80 Level, date: 2026-09-29 }
+  - { title: "You can now destroy your least favorite website, thanks to this free browser game", url: https://www.techspot.com/news/114030-you-can-now-destroy-least-favourite-website-thanks.html, by: TechSpot, date: 2026-09-29 }
+  - { title: Destroy Any Website, url: https://daringfireball.net/linked/2026/09/29/destroy-any-website, by: Daring Fireball, date: 2026-09-29 }
+  - { title: Wreck websites with these Desktop Destroyer-style websavers, url: https://boingboing.net/2026/09/29/wreck-websites-with-these-desktop-destroyer-style-websavers.html, by: Boing Boing, date: 2026-09-29 }
+  - { title: Destroy Any Website is a browser game that does what it says, url: https://www.omgubuntu.co.uk/2026/09/destroy-any-website-browser-game, by: OMG! Ubuntu, date: 2026-09-29 }
+  - { title: You Can Now Destroy Your Least Favorite Website From Your Browser, url: https://www.gadgetreview.com/you-can-now-destroy-your-least-favorite-website-from-your-browser, by: Gadget Review, date: 2026-09-29 }
+
+screenshots:
+  - image: ./landing.jpg
+    alt: the start window reading type an address, break everything, with weirdlittleapps.com typed in beside a destroy button, over a wikipedia article on stick figures already blown full of holes
+    caption: choose a website
+    taken: 2026-12-21
+  - image: ./start.jpg
+    alt: an orange pixel stickman with a pistol standing on the weird little apps home page, the counter at 0%, a row of ten weapons and a grenade along the bottom
+    caption: decide your target
+    taken: 2026-12-21
+  - image: ./rocket-launcher.jpg
+    alt: the stickman standing on the retrocodex tile with a rocket launcher as a fireball bursts on the altopaint tile, the dddnd and retrocodex tiles knocked askew and sliced by long trenches, the counter at 25%
+    caption: destroy!!
+    taken: 2026-12-21
+  - image: ./magic.jpg
+    alt: a pillar of white light and a glowing ring of pastel letters and numbers from the magic wand over the international pancakes tile, the page dimmed and 25% destroyed
+    caption: obliterate!!
+    taken: 2026-12-20
