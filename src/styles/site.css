@@ -16,6 +16,8 @@
   --serif: 'Instrument Serif', 'Iowan Old Style', 'Times New Roman', serif;
   --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
+/* `?slow` on any url (Base.astro): the detail frame's morphs at a tenth of the speed, to watch them */
+html.slow { --morph: 3.5s; }
 * { box-sizing: border-box; }
 html { overflow-x: clip; } /* rotated objects must not widen the page */
 body {
@@ -174,7 +176,7 @@ main { max-width: 72rem; margin: 0 auto; }
    its height comes from a sizer: the app's own capture shape (--shot, set on the mat from the image's
    dimensions) plus the title bar and the frame's 2px edges, so a landscape capture fits the screen exactly */
 .detail .mat { --shot: 1.6; }
-.detail .stage { position: relative; display: grid; grid-template-columns: 100%; place-items: center; width: 100%; }
+.detail .stage { position: relative; display: grid; grid-template-columns: 100%; place-items: center; width: 100%; --bz: 0.3rem; --hp: 0.8rem; --cams: 0.7rem; /* a shut foldable's body: its edge, its hinge side, the camera's size (see `fold: closed`) */ }
 .detail .stage::before { content: ''; grid-area: 1 / 1; width: 100%; padding-top: calc(100% / var(--shot) + 1.6rem + 4px); }
 /* the frame takes the picked capture's own shape (--r, one per shot, set on the mat from the image's dimensions): as wide
    as the stage or as tall as it, whichever the shape allows, and centred. Sizes are percentages of the stage, never
@@ -184,7 +186,7 @@ main { max-width: 72rem; margin: 0 auto; }
    inverting the sizer's sum above, so the screen below the title bar ends up at the capture's own aspect ratio.
    The ink edge is the same 2px border in both shapes, so the morph only thickens the peach body (padding) and rounds
    the corners; lines never change weight. The inner line is an overlay (.screen::before) whose edges travel, see below */
-.detail .frame { grid-area: 1 / 1; --r: var(--shot); position: relative; display: flex; flex-direction: column; width: min(100%, calc(100% / var(--shot) * var(--r))); height: calc(1.6rem + 4px + ((100% - 1.6rem - 4px) * min(var(--shot), var(--r)) - 4px) / var(--r)); overflow: hidden; padding: 0; border: 2px solid var(--rule); border-radius: 5px; background: var(--bar); text-decoration: none; transition: width var(--morph) ease, height var(--morph) ease, border-radius var(--morph) ease, padding var(--morph) ease, border-width var(--morph) ease, opacity var(--morph) ease, box-shadow var(--morph) ease; }
+.detail .frame { grid-area: 1 / 1; --r: var(--shot); position: relative; display: flex; flex-direction: column; width: min(100%, calc(100% / var(--shot) * var(--r))); height: calc(1.6rem + 4px + ((100% - 1.6rem - 4px) * min(var(--shot), var(--r)) - 4px) / var(--r)); overflow: hidden; padding: 0; border: 2px solid var(--rule); border-radius: 5px; background: var(--bar); text-decoration: none; transition: width var(--morph) ease, height var(--morph) ease, border-radius var(--morph) ease, padding var(--morph) ease, border-width var(--morph) ease, opacity var(--fade, calc(var(--morph) * 0.5)) ease var(--fade-wait, calc(var(--morph) * 0.5)), box-shadow var(--morph) ease; }
 .detail .mat:has(.pick:nth-of-type(1):checked) :is(.frame, .tin) { --r: var(--r1); }
 .detail .mat:has(.pick:nth-of-type(2):checked) :is(.frame, .tin) { --r: var(--r2); }
 .detail .mat:has(.pick:nth-of-type(3):checked) :is(.frame, .tin) { --r: var(--r3); }
@@ -235,37 +237,84 @@ main { max-width: 72rem; margin: 0 auto; }
 /* a foldable's open capture picked (`fold: true`): the frame gives way to the tin, a second object in the same grid cell, half
    open like a paint tin on a desk (lid up, base flat). The cut is the wall's rule at mat size (see .wall .tin): each half is a
    box of aspect-ratio 2r holding a copy of the capture at that shape, object-position picking the top or bottom half, so the
-   seam is the capture's exact middle. The two cross-fade over --morph; the tin is 65% of the stage's height wide, which is
-   the phone's sizing trick */
-.detail .tin { grid-area: 1 / 1; --r: var(--shot); --pp: 0.3rem; display: flex; flex-direction: column; width: calc((100% / var(--shot) + 1.6rem + 4px) * 0.65); perspective: 1100px; opacity: 0; pointer-events: none; transition: opacity var(--morph) ease; }
-.detail .mat:has(.pick.fold:checked) .tin { opacity: 1; pointer-events: auto; }
-.detail .mat:has(.pick.fold:checked) .frame { opacity: 0; pointer-events: none; }
+   seam is the capture's exact middle. The tin is 65% of the stage's height wide, which is the phone's sizing trick.
+   The tin's morph: unpicked, it rests unseen as the shut slab (see `fold: closed` below), made of the same two halves: lid
+   and base both face-on, the tin as wide as the slab, the hinge side two bezels wide, the slab's corners, the seam line
+   thinned to nothing, and the slab's shadow whole (see .tin::before). The tin holds the shut capture too (cut in two like the open ones), so open ⇄ shut is the
+   window ⇄ phone idea: one object changes shape and the picture cross-fades inside it. Picking an open capture, the
+   tin takes the slab's place in the same instant (flat, showing the shut capture; the two are the same picture, so the
+   swap is a cut, and any overlap shows the slab standing behind a tin that has started to move), then the lid leans and the base drops to the desk while the open capture fades in. Picking the shut one plays it
+   backwards, and the slab takes over from the flat tin
+   in the instant the morph ends. Fading the two objects into each other was
+   tried and dropped: short, it read as a cut; long, the slab showed whole below a tin that was still open. The poses are
+   variables on the tin, so the flat mode below only has plain properties to override */
+.detail .tin { grid-area: 1 / 1; --r: var(--shot); --pp: var(--bz); --ro: 1.6rem; --rh: 3px; --shx: 8px; --shy: 10px; --shd: var(--shx) var(--shy) 0; --sl: calc(1.72% + var(--bz) + 2px - 0.0172 * (var(--bz) + var(--hp) + 4px)); --sr: calc(12.66% + var(--bz) + 2px - 0.1266 * (var(--bz) + var(--hp) + 4px)); --slh: calc(2.36% + var(--bz) + 2px - 0.0118 * (2 * var(--bz) + 4px)); --srh: calc(17.4% + var(--bz) + 2px - 0.087 * (2 * var(--bz) + 4px)); --pl: var(--hp); --lid: 0deg; --base: 0deg; --lidr: var(--sl) var(--sr) 0 0 / var(--slh) var(--srh) 0 0; --baser: 0 0 var(--sr) var(--sl) / 0 0 var(--srh) var(--slh); --seam: 0px; --lidcr: 1.72% 12.66% 0 0 / 2.36% 17.4% 0 0; --basecr: 0 0 12.66% 1.72% / 0 0 17.4% 2.36%; --geo: left var(--morph) ease-in-out, width var(--morph) ease-in-out, border-radius var(--morph) ease-in-out; position: relative; display: flex; flex-direction: column; width: calc((100% / var(--shot) + 1.6rem - 2 * var(--pp)) * min(var(--r), 0.75) + var(--pp) + var(--hp) + 4px); perspective: 1100px; opacity: 0; pointer-events: none; transition: opacity calc(var(--morph) * 0.35) ease calc(var(--morph) * 0.65), width var(--morph) ease-in-out; }
+.detail .mat:has(.pick.fold:checked) .tin { --pl: var(--pp); --lid: -24deg; --base: 56deg; --lidr: var(--ro) var(--ro) var(--rh) var(--rh); --baser: var(--rh) var(--rh) var(--ro) var(--ro); --seam: 2px; --lidcr: 8% 8% 0 0 / 11% 11% 0 0; --basecr: 0 0 8% 8% / 0 0 11% 11%; width: calc((100% / var(--shot) + 1.6rem + 4px) * 0.65); opacity: 1; pointer-events: auto; transition: opacity 0s, width var(--morph) ease-in-out; }
+.detail .mat:has(.pick.closed:checked) .tin { transition: opacity 0s linear var(--morph), width var(--morph) ease-in-out; }
+.detail .mat:has(.pick.closed:checked) .frame { --fade: 0s; --fade-wait: var(--morph); }
+.detail .mat:has(.pick.fold:checked) .frame { --fade: 0s; --fade-wait: 0s; opacity: 0; pointer-events: none; }
 .detail .tin .lid, .detail .tin .base { position: relative; box-sizing: content-box; aspect-ratio: calc(2 * var(--r)); overflow: hidden; border: 2px solid var(--rule); background: var(--bar); }
-.detail .tin .lid { padding: var(--pp) var(--pp) 0; border-bottom: 0; border-radius: 1.6rem 1.6rem 3px 3px; transform: rotateX(-24deg); transform-origin: bottom center; }
-.detail .tin .base { padding: 0 var(--pp) var(--pp); border-radius: 3px 3px 1.6rem 1.6rem; transform: rotateX(56deg); transform-origin: top center; box-shadow: 8px 10px 0 var(--shadow); }
-.detail .tin .cover { position: absolute; left: var(--pp); top: var(--pp); width: calc(100% - 2 * var(--pp)); height: auto; aspect-ratio: calc(2 * var(--r)); object-fit: cover; object-position: 50% 0%; border: 2px solid var(--rule); border-bottom: 0; border-radius: 8% 8% 0 0 / 11% 11% 0 0; opacity: 0; transition: opacity var(--morph) ease; }
-.detail .tin .base .cover { top: 0; object-position: 50% 100%; border-bottom: 2px solid var(--rule); border-top: 0; border-radius: 0 0 8% 8% / 0 0 11% 11%; }
+.detail .tin .lid { padding: var(--pp) var(--pp) 0 var(--pl); border-bottom: 0; border-radius: var(--lidr); transform: rotateX(var(--lid)); transform-origin: bottom center; transition: transform var(--morph) ease-in-out, padding var(--morph) ease-in-out, border-radius var(--morph) ease-in-out; }
+.detail .tin .base { padding: 0 var(--pp) var(--pp) var(--pl); border-top-width: var(--seam); border-radius: var(--baser); box-shadow: var(--shd) var(--shadow); transform: rotateX(var(--base)); transform-origin: top center; transition: transform var(--morph) ease-in-out, padding var(--morph) ease-in-out, border-radius var(--morph) ease-in-out, border-width var(--morph) ease-in-out; }
+@property --ti { syntax: '<length-percentage>'; inherits: false; initial-value: 0%; }
+@property --to { syntax: '<length-percentage>'; inherits: false; initial-value: 0%; }
+/* the lid's share of the slab's shadow: not a shadow of the lid (that swung out from behind it as it straightened) but the
+   top half of the slab's own shadow, lying still behind the tin and uncovered from the hinge upwards, so the shadow down the
+   right side grows taller as the tin shuts and shorter as it opens. Its top is cut on a slant between two heights, where
+   the cut meets the body's edge (--ti) and where it leaves the shadow's outer edge (--to), each a registered property
+   (see @property, below) so the two can run on different curves: shutting, the inner one runs ahead and the outer one
+   catches up, so the shadow starts as a long taper into the body and levels out into its own rounded corner as it
+   arrives; opening is that in reverse (the curves are each other's mirror, and both start and stop gently, like the tin: its
+   halves, width, edges and corners all move on ease-in-out, where the frame's window ⇄ phone morph uses ease). A level cut read as a bar being raised. The base keeps its own
+   shadow, which tilts with it */
+.detail .tin::before { content: ''; position: absolute; z-index: -1; inset: 0; translate: var(--shx) var(--shy); background: var(--shadow); border-radius: var(--sl) var(--sr) var(--sr) var(--sl) / calc(1.18% + var(--bz) + 2px - 0.0118 * (2 * var(--bz) + 4px)) calc(8.7% + var(--bz) + 2px - 0.087 * (2 * var(--bz) + 4px)) calc(8.7% + var(--bz) + 2px - 0.087 * (2 * var(--bz) + 4px)) calc(1.18% + var(--bz) + 2px - 0.0118 * (2 * var(--bz) + 4px)); --ti: 0%; --to: 0%; clip-path: polygon(-1rem var(--ti), calc(100% - var(--shx)) var(--ti), 100% var(--to), calc(100% + 1rem) var(--to), calc(100% + 1rem) 50%, -1rem 50%); transition: --ti var(--morph) cubic-bezier(0.4, 0, 0.2, 1), --to var(--morph) cubic-bezier(0.8, 0, 0.6, 1); }
+.detail .mat:has(.pick.fold:checked) .tin::before { --ti: 50%; --to: 50%; transition: --ti var(--morph) cubic-bezier(0.8, 0, 0.6, 1), --to var(--morph) cubic-bezier(0.4, 0, 0.2, 1); }
+.detail .tin .cover { position: absolute; left: var(--pl); top: var(--pp); width: calc(100% - var(--pp) - var(--pl)); height: auto; aspect-ratio: calc(2 * var(--r)); object-fit: cover; object-position: 50% 0%; border: 0 solid var(--rule); border-radius: var(--lidcr); opacity: 0; transition: opacity 0s linear var(--morph), var(--geo); }
+/* the picture rides the tin's morph at full strength: a tin that is leaving for a window or a phone keeps its capture until
+   it has gone (the delay above), and a picked capture is there at once (below). Between two of the foldable's captures,
+   open or shut, the old one fades out over the new */
+.detail .mat:has(:is(.pick.fold, .pick.closed):checked) .tin .cover { z-index: 1; transition: opacity var(--morph) ease, var(--geo); }
+.detail .tin .base .cover { top: 0; object-position: 50% 100%; border-radius: var(--basecr); }
+/* the screen's ink line is an overlay on each half (as on the frame, .screen::before), not a border on the picture: a border
+   would shrink the picture by its width, and the slab's picture, which has none, would jump when it takes over */
+.detail .tin :is(.lid, .base)::after { content: ''; position: absolute; z-index: 2; left: var(--pl); right: var(--pp); top: var(--pp); bottom: 0; pointer-events: none; border: 2px solid var(--rule); border-bottom: 0; border-radius: var(--lidcr); transition: var(--geo); }
+.detail .tin .base::after { top: 0; bottom: var(--pp); border-bottom: 2px solid var(--rule); border-top: 0; border-radius: var(--basecr); }
+/* the slab's two marks, the hairline down the hinge side and the hole-punch camera, when the entry has a tin: one still layer
+   over the stage, the slab's size and place (the tin's width sum, above), that fades in while the tin straightens up and out
+   as it opens. Not on the tin (its box changes size through the morph, and the hairline wandered with it) and not on the
+   frame (it is unseen until the last fifth, so they popped in). The frame's own two marks stand down (below) */
+.detail .stage:has(.tin)::after { content: ''; grid-area: 1 / 1; align-self: stretch; z-index: 3; --r: var(--shot); width: calc((100% / var(--shot) + 1.6rem - 2 * var(--bz)) * min(var(--r), 0.75) + var(--bz) + var(--hp) + 4px); pointer-events: none; opacity: 0; transition: opacity calc(var(--morph) * 0.3) ease; background: linear-gradient(color-mix(in srgb, var(--rule) 35%, transparent) 0 0) calc(0.3rem + 2px) 50% / 1.5px calc(100% - 3rem - 4px) no-repeat, radial-gradient(closest-side, var(--ink) 92%, transparent) right calc(10.264% + var(--bz) + 2px - var(--cams) / 2 + 0.10264 * (var(--cams) - var(--bz) - var(--hp) - 4px)) top calc(7.055% + var(--bz) + 2px - var(--cams) / 2 + 0.07055 * (var(--cams) - 2 * var(--bz) - 4px)) / var(--cams) var(--cams) no-repeat; /* the camera: see .screen::after under `fold: closed`; the sums turn its place on the screen into a background offset on the body */ }
+.detail .mat:has(.pick.closed:checked) .stage:has(.tin)::after { opacity: 1; transition: opacity calc(var(--morph) * 0.45) ease-in calc(var(--morph) * 0.55); /* not before the tin is nearly the slab's height: the hairline is the slab's length and showed below a tin that was still open */ }
+.detail .mat:has(.pick:nth-of-type(1):checked) .stage::after { --r: var(--r1); }
+.detail .mat:has(.pick:nth-of-type(2):checked) .stage::after { --r: var(--r2); }
+.detail .mat:has(.pick:nth-of-type(3):checked) .stage::after { --r: var(--r3); }
+.detail .mat:has(.pick:nth-of-type(4):checked) .stage::after { --r: var(--r4); }
+.detail .stage:has(.tin) .frame::after, .detail .mat:has(:is(.pick.closed, .pick.fold):checked) .stage:has(.tin) .screen::after { display: none; }
 /* for websites that can't load css transforms the tin goes flat, as on the wall (see .wall .tin), and the mat loses its lean */
 .detail .mat:is(:has(.cover[src^="https://destroy.spritefusion.com/"]), html.flat *) { transform: none; }
 .detail .tin:is(:has(.cover[src^="https://destroy.spritefusion.com/"]), html.flat *) { box-sizing: content-box; width: auto; height: calc(100% - 0.8rem - 2 * var(--pp) - 4px); aspect-ratio: var(--r); perspective: none; padding: var(--pp); border: 2px solid var(--rule); border-radius: 1.6rem; background: var(--bar); box-shadow: 8px 10px 0 var(--shadow); }
-.detail .tin:is(:has(.cover[src^="https://destroy.spritefusion.com/"]), html.flat *) :is(.lid, .base) { transform: none; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
-.detail .tin:is(:has(.cover[src^="https://destroy.spritefusion.com/"]), html.flat *) .cover { left: 0; top: 0; width: 100%; }
+.detail .tin:is(:has(.cover[src^="https://destroy.spritefusion.com/"]), html.flat *) :is(.lid, .base) { transform: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.detail .tin:is(:has(.cover[src^="https://destroy.spritefusion.com/"]), html.flat *) .cover { left: 0; top: 0; width: 100%; border-width: 2px 2px 0; }
+.detail .tin:is(:has(.cover[src^="https://destroy.spritefusion.com/"]), html.flat *) .base .cover { border-width: 0 2px 2px; }
+.detail .tin:is(:has(.cover[src^="https://destroy.spritefusion.com/"]), html.flat *)::before, .detail .tin:is(:has(.cover[src^="https://destroy.spritefusion.com/"]), html.flat *) :is(.lid, .base)::after { content: none; }
 .detail .mat:has(.pick:nth-of-type(1):checked) .tin .s1,
 .detail .mat:has(.pick:nth-of-type(2):checked) .tin .s2,
 .detail .mat:has(.pick:nth-of-type(3):checked) .tin .s3,
-.detail .mat:has(.pick:nth-of-type(4):checked) .tin .s4 { opacity: 1; }
+.detail .mat:has(.pick:nth-of-type(4):checked) .tin .s4 { z-index: 0; opacity: 1; transition: var(--geo); }
 /* the same foldable shut (`fold: closed`): the frame as one slab at the capture's own shape (the Duo's cover display is about
    1:1.45, one half of the inner screen). The phone's body and morph, with a flatter, squarer edge and a hairline on the hinge
-   side, a hole-punch camera top right in place of the island, and the tin's hard shadow so the two read as one object. The
-   frame also takes this shape, unseen, while an open capture is picked: so open ⇄ shut is a plain cross-fade with the slab
-   already in place, and a phone picked after the tin grows out of the slab rather than out of a window */
-.detail .mat:has(:is(.pick.closed, .pick.fold):checked) .frame { --pp: calc(0.3rem + 2px); box-sizing: content-box; width: calc((100% / var(--shot) + 1.6rem + 4px - 2 * var(--pp)) * var(--r)); height: calc(100% - 2 * var(--pp)); border-width: 2px; border-radius: 1.4rem 2.2rem 2.2rem 1.4rem; padding: 0.3rem 0.3rem 0.3rem 0.8rem; background: var(--bar); box-shadow: 8px 10px 0 var(--shadow); }
+   side (the screen's corners are the cover display's own, 8pt at the hinge and 59pt at the far side of a 466 x 678pt screen, as
+   percentages so they hold at any size; the body's are those plus its edge, so the two stay concentric), a hole-punch
+   camera top right in place of the island, and the tin's hard shadow so the two read as one object. The
+   frame also takes this shape, unseen, while an open capture is picked: so the tin straightens up onto a slab that is already in
+   place (see the tin's morph above), and a phone picked after the tin grows out of the slab rather than out of a window */
+.detail .mat:has(:is(.pick.closed, .pick.fold):checked) .frame { --pp: calc(var(--bz) + 2px); box-sizing: content-box; width: calc((100% / var(--shot) + 1.6rem + 4px - 2 * var(--pp)) * var(--r)); height: calc(100% - 2 * var(--pp)); border-width: 2px; border-radius: calc(1.72% + var(--bz) + 2px - 0.0172 * (var(--bz) + var(--hp) + 4px)) calc(12.66% + var(--bz) + 2px - 0.1266 * (var(--bz) + var(--hp) + 4px)) calc(12.66% + var(--bz) + 2px - 0.1266 * (var(--bz) + var(--hp) + 4px)) calc(1.72% + var(--bz) + 2px - 0.0172 * (var(--bz) + var(--hp) + 4px)) / calc(1.18% + var(--bz) + 2px - 0.0118 * (2 * var(--bz) + 4px)) calc(8.7% + var(--bz) + 2px - 0.087 * (2 * var(--bz) + 4px)) calc(8.7% + var(--bz) + 2px - 0.087 * (2 * var(--bz) + 4px)) calc(1.18% + var(--bz) + 2px - 0.0118 * (2 * var(--bz) + 4px)); padding: var(--bz) var(--bz) var(--bz) var(--hp); background: var(--bar); box-shadow: 8px 10px 0 var(--shadow); }
 .detail .mat:has(:is(.pick.closed, .pick.fold):checked) .bar { height: 0; overflow: hidden; }
 .detail .mat:has(:is(.pick.closed, .pick.fold):checked) .bar :is(i, em), .detail .mat:has(:is(.pick.closed, .pick.fold):checked) .bar::before { opacity: 0; transition: opacity calc(var(--morph) * 0.3) ease 0s; }
-.detail .mat:has(:is(.pick.closed, .pick.fold):checked) .screen { border-radius: 1rem 1.85rem 1.85rem 1rem; }
+.detail .mat:has(:is(.pick.closed, .pick.fold):checked) .screen { border-radius: 1.72% 12.66% 12.66% 1.72% / 1.18% 8.7% 8.7% 1.18%; }
 .detail .mat:has(:is(.pick.closed, .pick.fold):checked) .screen::before { inset: 0; }
 .detail .mat:has(:is(.pick.closed, .pick.fold):checked) .screen .cover { object-position: center; }
-.detail .mat:has(:is(.pick.closed, .pick.fold):checked) .screen::after { opacity: 1; top: 1rem; left: auto; right: 1rem; width: 0.7rem; height: 0.7rem; translate: 0; border-radius: 50%; transition: opacity calc(var(--morph) * 0.4) ease calc(var(--morph) * 0.6); }
+.detail .mat:has(:is(.pick.closed, .pick.fold):checked) .screen::after { opacity: 1; top: calc(7.055% - var(--cams) / 2); left: auto; right: calc(10.264% - var(--cams) / 2); width: var(--cams); height: var(--cams); /* the cover display's camera sits 47.8pt in from the top and the far side of its 466 x 678pt screen */ translate: 0; border-radius: 50%; transition: opacity calc(var(--morph) * 0.4) ease calc(var(--morph) * 0.6); }
 .detail .frame::after { content: ''; position: absolute; left: 0.3rem; top: 1.5rem; bottom: 1.5rem; border-left: 1.5px solid color-mix(in srgb, var(--rule) 35%, transparent); opacity: 0; transition: opacity calc(var(--morph) * 0.3) ease; }
 .detail .mat:has(:is(.pick.closed, .pick.fold):checked) .frame::after { opacity: 1; transition: opacity calc(var(--morph) * 0.4) ease calc(var(--morph) * 0.6); }
 /* under the frame: caption line with the visit button on its right, thumbnails beneath. On a phone the
@@ -468,12 +517,9 @@ footer.site .heart { color: var(--riso-pink); }
   .detail .mat:has(.pick.tall:checked) .screen { border-radius: 1.25rem; }
   .detail .screen::after { top: 0.4rem; height: 0.6rem; }
   .detail .thumbs :is(label.fold, label.closed) { width: 2.3rem; }
-  .detail .tin { --pp: 0.2rem; perspective: 700px; }
-  .detail .tin .lid { border-radius: 1rem 1rem 2px 2px; }
-  .detail .tin .base { border-radius: 2px 2px 1rem 1rem; box-shadow: 5px 6px 0 var(--shadow); }
-  .detail .mat:has(:is(.pick.closed, .pick.fold):checked) .frame { --pp: calc(0.2rem + 2px); border-radius: 0.9rem 1.5rem 1.5rem 0.9rem; padding: 0.2rem 0.2rem 0.2rem 0.6rem; box-shadow: 5px 6px 0 var(--shadow); }
-  .detail .mat:has(:is(.pick.closed, .pick.fold):checked) .screen { border-radius: 0.65rem 1.25rem 1.25rem 0.65rem; }
-  .detail .mat:has(:is(.pick.closed, .pick.fold):checked) .screen::after { top: 0.6rem; right: 0.6rem; width: 0.5rem; height: 0.5rem; }
+  .detail .stage { --bz: 0.2rem; --hp: 0.6rem; --cams: 0.5rem; }
+  .detail .tin { --ro: 1rem; --rh: 2px; --shx: 5px; --shy: 6px; perspective: 700px; }
+  .detail .mat:has(:is(.pick.closed, .pick.fold):checked) .frame { box-shadow: 5px 6px 0 var(--shadow); }
   header.site { margin: 1.4rem auto 2.2rem; row-gap: 1.9rem; } /* breathing room between the subtitle and what follows */
   header.site .pager { margin-inline: auto; } /* detail page: newer / older centred under the title */
   header.site .side { align-items: flex-start; }

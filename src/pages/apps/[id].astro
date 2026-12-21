@@ -90,13 +90,13 @@ const image = card && { src: card.src, width: Number(card.attributes.width), hei
               </span>
             </a>
             {tin && (
-              /* the half-open tin: the open captures again, each cut in two (lid and base show the top and bottom half of the same
+              /* the half-open tin: the foldable's captures again (the shut one too, for the open ⇄ shut morph), each cut in two (lid and base show the top and bottom half of the same
                  image; `--r` is the picked capture's shape). It stands in for the frame, which keeps the alt text, so this copy is
                  hidden from assistive tech */
               <a class="tin" href={buttons[0].go} aria-hidden="true" tabindex="-1">
                 {['lid', 'base'].map((half) => (
                   <span class={half}>
-                    {shots.map((s, j) => s.fold === 'open' && <Image class={`cover s${j + 1}`} src={s.image} alt="" loading={j === 0 ? 'eager' : 'lazy'} />)}
+                    {shots.map((s, j) => s.fold && <Image class={`cover s${j + 1}`} src={s.image} alt="" loading={j === 0 ? 'eager' : 'lazy'} />)}
                   </span>
                 ))}
               </a>
