@@ -2,6 +2,7 @@ name: BingeBrowse
 tagline: explore streaming like an old blockbuster
 url: https://bingebrowse.net/
 form_factor: [web, ios, android]
+about: tools
 by:
   - Oliver Evans
   - Patrick Evans

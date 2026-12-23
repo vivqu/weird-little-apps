@@ -2,6 +2,7 @@ name: The Lighthouse Directory
 tagline: 24,800 lighthouses around the world
 url: https://www.ibiblio.org/lighthouse/
 form_factor: web
+about: maps
 by:
   - name: Russ Rowlett
     url: https://ed.unc.edu/2011/06/23/russ-rowlett-quiet-champion-of-mathematics-education/

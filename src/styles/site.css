@@ -683,3 +683,160 @@ footer.site .heart { color: var(--riso-pink); }
 /* the hop behind a visit button (/go/<id>/): one line in the noshot block's dress while the pixel loads, then the refresh leaves */
 .hop { display: grid; place-items: center; min-height: 100dvh; }
 .hop main { max-width: 22rem; padding: 2rem 1.5rem; text-align: center; border: 2px dashed var(--ink); background: color-mix(in srgb, var(--paper-2) 60%, transparent); transform: rotate(-2deg); }
+
+/* ---------- the explore page (/explore/): index cards and an unfolded map on the left, a spiral notepad of matches on
+   the right. Ported from its prototype (.claude/PLAN.md → Explore); every class is x-prefixed. The markup is built by
+   src/lib/explore-view.ts ---------- */
+/* the way in, beside the view switch: a folded map under a magnifying glass. Paper white as a link, sky blue on the page itself */
+.viewswitch .xexplore { display: block; margin: -0.6rem 0 -0.7rem 0.4rem; padding: 0; border: 0; border-radius: 0; background: none; }
+.viewswitch .xexplore:hover { background: none; }
+.xexplore svg { display: block; width: 2.9rem; transform: rotate(-5deg); }
+.xexplore .xsheet { fill: var(--paper-2); }
+a.xexplore:hover .xsheet { fill: color-mix(in srgb, var(--riso-sky) 45%, var(--paper-2)); }
+.xexplore[aria-current] .xsheet { fill: var(--riso-sky); }
+a.xexplore:focus-visible { outline: 2px solid var(--riso-blue); outline-offset: 2px; }
+
+body:has(main.explore) { overflow-x: clip; } /* the pencil runs off the right edge; without this the page could be nudged sideways by its length */
+.xcols { display: grid; grid-template-columns: minmax(0, 2fr) minmax(21rem, 1fr); gap: 1.8rem; align-items: start; }
+/* :where keeps these resets at no specificity, so each button's own font-size below still applies */
+:where(.xcols) :where(button, input) { font: inherit; color: inherit; }
+:where(.xcols) button { cursor: pointer; }
+.xcols :focus-visible { outline: 2px solid var(--riso-blue); outline-offset: 2px; }
+/* without the script the cards still show their counts and the notepad lists every app; the parts that need it are put away */
+.xcols:not(.xjs) :is(.xsearch, .xsort, .xtabs) { display: none; }
+.xcols:not(.xjs) button { cursor: default; }
+.xleft { min-width: 0; }
+.xtabs { display: none; }
+.xtab { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2.75rem; padding: 0.2rem 0.8rem; border: 2px solid var(--rule); border-radius: 3px; background: var(--paper-2); box-shadow: 3px 3px 0 var(--shadow); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
+.xtab svg { width: 0.7rem; height: 0.7rem; transition: transform .15s; }
+.xtab[aria-expanded=true] { background: var(--bar); box-shadow: 3px 3px 0 var(--shadow-hover); }
+.xtab[aria-expanded=true] svg { transform: rotate(180deg); }
+.xwidgets { display: flex; flex-wrap: wrap; gap: 1.4rem 1.2rem; min-width: 0; }
+/* a widget is a ruled index card: title on the top line, one option per line */
+/* 14rem so three cards fit a row in the page's 72rem (the header must not change width between pages); the fourth takes the full row under them */
+.xcard { position: relative; display: flex; flex-direction: column; flex: 1 1 14rem; min-width: 0; padding: 0.6rem 0.75rem 0.7rem; border: 2px solid var(--rule); border-radius: 3px; background: var(--paper-2); box-shadow: 5px 5px 0 var(--shadow); transform: rotate(-0.6deg); }
+.xcard:nth-child(even) { transform: rotate(0.5deg); }
+.xcard h2 { margin: 0 0 0.45rem; padding-bottom: 0.4rem; border-bottom: 2px solid var(--rule); font: 500 0.72rem/1.4 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; }
+.xcard .xrow { border-radius: 0; border-bottom: 1px solid var(--tape); }
+.xrow { display: flex; align-items: center; gap: 0.55rem; width: 100%; min-height: 1.9rem; padding: 0.15rem 0.4rem; border: 0; border-radius: 4px; background: transparent; text-align: left; font-size: 0.8rem; }
+.xjs .xrow:hover, .xjs .xcol:hover { background: color-mix(in srgb, var(--riso-sky) 35%, var(--paper-2)); }
+.xrow[aria-pressed=true], .xcol[aria-pressed=true] { background: color-mix(in srgb, var(--riso-sky) 45%, var(--paper-2)); font-weight: 500; }
+.xzero { opacity: 0.4; }
+.xzero .xfill { visibility: hidden; }
+.xrl { flex: 0 0 58%; min-width: 0; font-size: 0.78rem; }
+.xpl { flex: 1; }
+.xtrack { flex: 1; display: block; height: 0.8rem; }
+.xfill { display: block; height: 100%; min-width: 3px; border: 1.5px solid var(--rule); border-radius: 2px; background: var(--bar); }
+[aria-pressed=true] > * > .xfill { background: var(--riso-sky); box-shadow: 2px 2px 0 var(--shadow); }
+.xn { flex: 0 0 1.5rem; text-align: right; color: var(--ink-muted); font-size: 0.74rem; font-variant-numeric: tabular-nums; }
+[aria-pressed=true] > .xn { color: var(--ink); }
+.xdot { flex: none; width: 0.7rem; height: 0.7rem; border: 1.5px solid var(--rule); border-radius: 50%; background: var(--paper-2); }
+.xdot.dash { border-style: dashed; }
+[aria-pressed=true] > .xdot { background: var(--riso-sky); }
+.xyears { display: flex; gap: 0.5rem; }
+.xcol { flex: 1; min-width: 0; padding: 0 0.15rem 0.3rem; border: 0; border-radius: 4px; background: transparent; display: flex; flex-direction: column; align-items: stretch; font-size: 0.76rem; }
+.xcol .xcn { display: block; height: 1.9rem; line-height: 1.9rem; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+.xcol[aria-pressed=true] .xcn { color: var(--ink); }
+.xcol .xstack { display: flex; align-items: flex-end; height: 5.5rem; padding: 0 12%; border-bottom: 2px solid var(--rule); }
+.xcol .xfill { width: 100%; min-height: 3px; border-bottom: 0; border-radius: 2px 2px 0 0; }
+.xcol .xyl { display: block; margin-top: 0.3rem; }
+/* the where widget: a road map unfolded on the desk. Four panels a row, creased once across; the top and bottom edges
+   zigzag where the folds rise and fall. The ink outline is an indigo block cut to the same shape, 2px larger */
+.xmapsheet { --z: 7px; --cut: polygon(0 var(--z), 25% 0, 50% var(--z), 75% 0, 100% var(--z), 100% 100%, 75% calc(100% - var(--z)), 50% 100%, 25% calc(100% - var(--z)), 0 100%); flex: 1 1 100%; min-width: 0; container-type: inline-size; filter: drop-shadow(5px 5px 0 var(--shadow)); transform: rotate(0.25deg); }
+.xmapink { padding: 2px; background: var(--rule); clip-path: var(--cut); }
+.xmappaper { position: relative; isolation: isolate; padding: 1.15rem 0.85rem 1.1rem; background: var(--paper-2); clip-path: var(--cut); }
+.xmappaper::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background:
+  linear-gradient(transparent calc(50% - .5px), rgba(43,45,107,.3) calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px)),
+  repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), rgba(43,45,107,.3) calc(25% - 1px) 25%),
+  repeating-linear-gradient(90deg, rgba(43,45,107,.05) 0 25%, transparent 25% 50%); }
+.xmappaper h2 { display: inline-block; margin: 0 0 0.5rem; padding: 0.08rem 0.55rem; border: 1.5px solid var(--rule); background: var(--paper-2); font: 500 0.72rem/1.4 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; }
+.xmaptop { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.6rem; }
+/* the map: land cut from paper, lying on the same dotted ground as the page */
+.xmap { position: relative; border: 1.5px solid var(--rule); border-radius: 3px; overflow: hidden; background-color: var(--paper); background-image: radial-gradient(var(--grid) 1.2px, transparent 1.6px); background-size: 18px 18px; }
+.xmap img { position: relative; z-index: 1; display: block; width: 100%; height: auto; }
+.xpin { position: absolute; z-index: 2; translate: -50% -50%; padding: 0; border: 2px solid var(--rule); border-radius: 50%; background: var(--paper-2); box-shadow: 2px 2px 0 var(--shadow); font-size: 0.78rem; font-weight: 500; }
+.xjs .xpin:hover { background: color-mix(in srgb, var(--riso-sky) 45%, var(--paper-2)); }
+.xpin[aria-pressed=true], .xjs .xpin[aria-pressed=true]:hover { background: var(--riso-sky); box-shadow: 2px 2px 0 var(--shadow-hover); }
+/* "wherever you are": a dashed marker with its label, centred in the map's first panel (between the map's left edge and the first fold). The page never looks at where the reader is */
+.xpin.here { border-style: dashed; left: max(1.3rem, calc(12.5% - 3.95rem)) !important; }
+.xpin.here::after { content: 'wherever you are'; position: absolute; top: 50%; left: 100%; translate: 0.5rem -50%; white-space: nowrap; font-size: 0.68rem; font-weight: 400; letter-spacing: 0.04em; }
+@container (max-width: 44rem) { .xpin.here { left: max(1.3rem, calc(12.5% - 2.2rem)) !important; } .xpin.here::after { content: 'wherever\A you are'; white-space: pre; line-height: 1.25; text-align: left; } }
+@container (max-width: 33rem) { .xpin.here { left: calc(25% - 1.9rem) !important; } }
+/* the legend sits in the map's panels: one place per panel, never across a fold (two panels each when the sheet is narrow) */
+.xplaces { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin: 0.5rem -0.85rem 0; }
+.xplaces .xrow { width: auto; margin: 0 0.3rem; padding-inline: 0.3rem; gap: 0.4rem; font-size: 0.74rem; }
+@container (max-width: 44rem) { .xplaces { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* results: a spiral notepad, bound along the top, one app noted per ruled line */
+.xpad { position: sticky; top: 1.3rem; display: flex; flex-direction: column; max-height: calc(100vh - 2.2rem); min-width: 0; padding: 1.9rem 1rem 0.9rem; border: 2px solid var(--rule); border-radius: 3px 3px 8px 8px; box-shadow: 6px 6px 0 var(--shadow); background: var(--paper-2); transform: rotate(0.4deg); }
+.xpad::before { content: ''; position: absolute; left: 0.6rem; right: 0.6rem; top: -0.62rem; height: 1.875rem; background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='26' height='30' viewBox='0 0 26 30'><circle cx='13' cy='22' r='4.2' fill='%23d3f0f1' stroke='%232b2d6b' stroke-width='2'/><path d='M10.5 22V7a2.5 2.5 0 0 1 5 0v15' fill='none' stroke='%232b2d6b' stroke-width='2.2' stroke-linecap='round'/></svg>") center top / 1.625rem 1.875rem repeat-x; pointer-events: none; }
+.xhead { margin: 0; }
+.xhead b { display: block; font: 400 1.9rem/1.05 var(--serif); overflow-wrap: anywhere; }
+.xhead span { display: block; margin-top: 0.3rem; font-size: 0.72rem; letter-spacing: 0.06em; color: var(--ink-muted); }
+/* the search slip, under the heading: it searches within the pick */
+.xsearch { display: flex; align-items: center; gap: 0.7rem; margin: 0.8rem 0 0; padding: 0.15rem 0.15rem 0.15rem 0.8rem; border: 2px solid var(--rule); border-radius: 4px; background: var(--paper-2); transform: rotate(-0.4deg); }
+.xsearch:focus-within { border-color: var(--riso-blue); }
+.xsearch label { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-muted); }
+.xsearch input { flex: 1; min-width: 0; min-height: 2.3rem; padding: 0.3rem 0.5rem; border: 0; border-left: 2px dashed var(--ink-muted); background: transparent; }
+.xsearch input::placeholder { color: var(--ink-muted); opacity: 0.8; }
+.xsearch input:focus-visible { outline: 0; }
+.xchips, .xsort { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; margin: 0.7rem 0 0; font-size: 0.7rem; }
+.xchips { min-height: 1.6rem; } /* the row is kept when empty, so the list doesn't jump on a pick */
+.xchip { padding: 0.12rem 0.6rem; border: 1.5px solid var(--rule); border-radius: 3px; background: color-mix(in srgb, var(--riso-sky) 45%, var(--paper-2)); font-weight: 400; transform: rotate(-1deg); }
+.xchip:hover { background: color-mix(in srgb, var(--riso-sky) 70%, var(--paper-2)); }
+.xlink { padding: 0 0.2rem; border: 0; background: none; text-decoration: underline; }
+.xlink:hover { color: var(--riso-blue); }
+.xchips .xlink:first-child, .xblank .xlink:first-child { padding-left: 0; }
+/* sort: an icon and the current order; pressing it slides the three orders out as pills */
+.xsort { flex-wrap: nowrap; gap: 0.25rem; padding-bottom: 0.8rem; border-bottom: 2px solid var(--rule); }
+.xsorttoggle { flex: none; display: inline-flex; align-items: center; gap: 0; padding: 0; border: 0; background: none; color: var(--ink-muted); letter-spacing: 0.08em; }
+.xsorttoggle b { margin-left: 0.4rem; color: var(--ink); font-weight: 500; letter-spacing: 0; } /* the space before the name is the name's own, so it closes up with it when the orders slide out */
+.xsorttoggle svg { flex: none; box-sizing: content-box; width: 1.05rem; height: 1.05rem; padding: 0.1rem; border: 1.5px solid transparent; border-radius: 3px; color: var(--ink); }
+.xsorttoggle:hover svg, .xsorttoggle:hover b { color: var(--riso-blue); }
+.xsorttoggle[aria-expanded=true] svg { border-color: var(--rule); background: var(--riso-sky); }
+.xslide { display: grid; grid-template-columns: 0fr; opacity: 0; white-space: nowrap; transition: grid-template-columns .3s ease, opacity .2s ease; }
+.xslide > span, .xslide > div { min-width: 0; overflow: hidden; }
+.xsort.open .xsortopts, .xsort:not(.open) .xsortcur { grid-template-columns: 1fr; opacity: 1; }
+.xsort > .xsortopts { flex: 0 1 auto; min-width: 0; }
+.xsortopts > div { display: flex; align-items: center; gap: 0.25rem; padding: 2px 3px 3px 1px; }
+.xsortopts .xpill { padding-inline: 0.45rem; }
+/* on a narrow notepad the three orders don't fit in full: the pills drop "created" (the name beside the button still says it) */
+.xsort { container-type: inline-size; }
+@container (max-width: 20rem) { .xsortw { display: none; } }
+.xpill { padding: 0.12rem 0.6rem; border: 1.5px solid var(--rule); border-radius: 99px; background: var(--paper-2); font-weight: 400; }
+.xpill:hover { background: color-mix(in srgb, var(--riso-sky) 45%, var(--paper-2)); }
+.xpill[aria-pressed=true], .xpill[aria-pressed=true]:hover { background: var(--riso-sky); box-shadow: 2px 2px 0 var(--shadow); font-weight: 500; }
+@media (prefers-reduced-motion: reduce) { .xslide, .xpencil, .xtab svg { transition: none; } }
+.xlist { overflow-y: auto; min-height: 0; }
+.xlist li a { display: grid; grid-template-columns: 4.6rem minmax(0, 1fr); gap: 0 0.7rem; align-items: center; padding: 0.55rem 0.3rem; text-decoration: none; border-bottom: 1px solid var(--tape); font-size: 0.74rem; }
+.xlist li a:hover { background: color-mix(in srgb, var(--riso-sky) 45%, var(--paper-2)); }
+.xlist img, .ximg { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: left top; border: 2px solid var(--rule); border-radius: 4px; background: var(--bar); }
+/* a phone capture keeps its shape: a small rounded slab, centred in the thumbnail column */
+.xlist img.tall { justify-self: center; width: auto; height: 4.6rem; aspect-ratio: auto; border-radius: 9px; background: var(--paper-2); }
+.xname { display: block; font: 400 1.25rem/1.05 var(--serif); overflow-wrap: break-word; }
+.xtag { display: block; margin-top: 0.15rem; }
+.xwho { display: block; color: var(--ink-muted); font-size: 0.7rem; }
+.xmore { padding: 0.8rem 0.3rem; font-size: 0.74rem; color: var(--ink-muted); }
+.xmore .xlink { color: var(--ink); }
+/* the pencil: lying across the top of the pad, a whole pencil of ordinary length with a ferrule and an eraser. In a normal window its far end is past the right edge of the browser; a wide (or zoomed-out) one shows all of it. It slides aside when a pick's chip takes the row it points at */
+.xpencil { position: absolute; z-index: 3; top: 9.96rem; left: 56%; width: 27rem; height: 1rem; display: flex; pointer-events: none; transform: rotate(-6deg); transform-origin: left center; transition: left .25s; filter: drop-shadow(3px 4px 0 var(--shadow)); }
+.xpencil .xferrule { flex: none; width: 0.9rem; border: 2px solid var(--rule); background: repeating-linear-gradient(90deg, var(--paper-2) 0 3px, rgba(43,45,107,.45) 3px 4.5px); }
+.xpencil .xeraser { flex: none; width: 0.85rem; margin-left: -2px; border: 2px solid var(--rule); border-radius: 0 5px 5px 0; background: var(--bar); }
+.xpad:has(.xchip) .xpencil { left: 69%; }
+.xpencil svg { flex: none; width: 1.7rem; height: 1rem; margin-right: -1px; }
+.xpencil i { flex: 1; border-block: 2px solid var(--rule); background: linear-gradient(transparent 0 30%, rgba(43,45,107,.28) 30% 38%, transparent 38% 62%, rgba(43,45,107,.28) 62% 70%, transparent 70%), var(--riso-yellow); }
+/* nothing left: a doodled magnifying glass and a way back */
+.xblank { padding: 1.8rem 0.4rem 1.4rem; font-size: 0.78rem; color: var(--ink-muted); }
+.xblank svg { display: block; width: 5rem; margin: 0 0 0.2rem 0.2rem; transform: rotate(-6deg); }
+.xblank p { margin: 0 0 0.5rem; overflow-wrap: anywhere; }
+.xblank .xblank-big { font: italic 400 1.7rem/1.1 var(--serif); color: var(--ink); }
+.xblank .xlink { color: var(--ink); }
+/* one column: the notepad under the cards, which fold into a row of buttons (one open at a time) so the notepad starts near the top */
+@media (max-width: 900px) {
+  .xcols { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
+  .xpad { position: relative; top: auto; max-height: none; transform: none; }
+  .xpencil { display: none; }
+  .xtabs { display: flex; flex-wrap: wrap; gap: 0.6rem 0.55rem; }
+  .xjs .xwidgets > section { display: none; }
+  .xjs .xwidgets[data-open="1"] > section:nth-of-type(1), .xjs .xwidgets[data-open="2"] > section:nth-of-type(2), .xjs .xwidgets[data-open="3"] > section:nth-of-type(3), .xjs .xwidgets[data-open="4"] > section:nth-of-type(4), .xjs .xwidgets[data-open="5"] > section:nth-of-type(5) { display: block; flex: 1 1 100%; margin-top: 1.1rem; }
+  .xlist { overflow: visible; }
+}

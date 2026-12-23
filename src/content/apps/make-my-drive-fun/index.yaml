@@ -2,6 +2,8 @@ name: Make My Drive Fun
 tagline: fun roadside detours for your next roadtrip
 url: https://makemydrivefun.com/
 form_factor: web
+about: maps
+place: usa
 by:
   - name: Zack Scholl
     url: https://schollz.com

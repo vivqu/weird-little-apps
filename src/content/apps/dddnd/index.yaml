@@ -2,6 +2,7 @@ name: DDDnD
 tagline: tabletop software development
 url: https://dddnd.app/
 form_factor: web
+about: play
 by:
   - name: Moriel Schottlender
     url: https://moriel.tech/

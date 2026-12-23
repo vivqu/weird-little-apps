@@ -2,6 +2,8 @@ name: Every train, a note
 tagline: every nyc subway train as a jazz note
 url: https://www.trainjazz.com/
 form_factor: web
+about: music
+place: nyc
 by:
   - name: Joshua Wolk
     url: https://www.joshuawolk.com

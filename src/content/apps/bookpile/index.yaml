@@ -2,6 +2,8 @@ name: Bookpile
 tagline: find the nearest place to purchase a book
 url: https://bookpile.org/
 form_factor: web
+about: books
+place: here
 created: 2026-05-26
 links:
   - { label: writeup, url: https://bitboxer.de/2026/05/29/bookpile/ }

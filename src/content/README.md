@@ -49,10 +49,14 @@ Optional:
 - `price`: what it costs, written as shown: `$2.99`, `£1.49`
   - changes the visit button: `$2.99 on the App Store ↗`, `$2.99 on Google Play ↗`; for any other url, `visit · $2.99 ↗`
   - omit when free
+- `about`: the one subject the explore page files it under: an id from `explore.about` in `site.yaml` (`maps`, `books`, `music`, `art`, `outdoors`, `play`, `tools`, `odds`)
+  - a new subject is a new `{ id, label }` line there; the build rejects an id that isn't listed
+- `place`: the place the app is about (not where it was made), as an id from `explore.places` in `site.yaml` (`usa`, `nyc`, `uk`; `here` for an app that works from wherever you are)
+  - omit when it isn't about a place; a new place is a new line there with its `x` / `y` on the map
 - `tags`: lowercase slugs for filtering later: `[vibe-coded, cursor, claude, claude-opus-4-5, next-js]`
   - dashes between words, no spaces or capitals; the build rejects anything else
   - keep them high-level: `vibe-coded` when the maker says so, the agent (`cursor`), the model family (`claude`, `gemini`) plus the exact model when the writeup names one (`claude-opus-4-5`, `gemini-3-pro`, dots as dashes), and the one main framework (`next-js`, `react-native`, `swift`)
-  - what it was built with, or a theme. Collected now, shown nowhere yet; a tag page and filter come once a few apps share one
+  - what it was built with, or a theme. The explore page's "made with" card reads the agent and model-family tags (`claude`, `codex` / `gpt`, `cursor`, `gemini`); the rest are shown nowhere yet
 - `links`: secondary links, shown as "also: label ↗ · label ↗"
   - for open source: `- { label: source code, url: https://github.com/someone/app }`
   - a bare url (labelled from its hostname; `x.com` → "twitter") or `{ label, url }`

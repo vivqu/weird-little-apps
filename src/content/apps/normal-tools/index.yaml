@@ -2,6 +2,7 @@ name: Normal Tools
 tagline: simple no-fuss tools
 url: https://www.normaltools.com/
 form_factor: web
+about: tools
 by:
   - name: markup
     url: https://www.trashcan.co/

@@ -2,6 +2,8 @@ name: 'A Pint Near Me'
 tagline: UK pub finder and density map
 url: https://knowwhereconsulting.co.uk/maps/pubs/
 form_factor: web
+about: maps
+place: uk
 by:
   - name: Steven Feldman
     url: https://knowwhereconsulting.co.uk/about/

@@ -2,6 +2,7 @@ name: debloat.dev
 tagline: marketplace for open-source software alternatives
 url: https://debloat.dev/
 form_factor: web
+about: tools
 by:
   - name: Ryan Vogel
     url: https://ryan.ceo

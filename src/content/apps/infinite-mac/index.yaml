@@ -2,6 +2,7 @@ name: Infinite Mac
 tagline: run every classic mac OS in your browser
 url: https://infinitemac.org/
 form_factor: web
+about: tools
 by:
   - name: Mihai Parparita
     url: https://persistent.info

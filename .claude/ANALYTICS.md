@@ -29,6 +29,11 @@ the `<img>` request's own `Referer` header is always our page, so a plain pixel 
 still count, referrer-less, through the `<noscript>` image. Hits on `/go/<id>/` carry our own
 detail page as the referrer, which GoatCounter treats as none.
 
+**Explore filters.** The explore page keeps its pick, search and sort in the query (`/explore/?about=maps`). When someone
+lands on such a url the pixel records it as its own path, filter included (`keep` on `Base`'s `count` prop → `Beacon`;
+only those params, in a fixed order, so `?ref=…` never splits a path). Picks made on the page afterwards are not
+counted: the pixel fires once, on load. Without JS the view counts as plain `/explore/`.
+
 **Tagged links.** The script also sends the page's query string as `q`. GoatCounter reads
 `ref` (or `utm_source`, `src`, `source`) from it and records that value as the referrer in place of
 the real one, and `utm_campaign` (or `campaign`) as a campaign. So a link the curator posts can be

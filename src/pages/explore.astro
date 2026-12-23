@@ -1,0 +1,133 @@
+---
+// The explore page: the whole collection on one page, browsed by five facets (index cards and an unfolded map on the
+// left) and a search slip, with the matches on a spiral notepad on the right. The markup comes from
+// src/lib/explore-view.ts, run here for the rest state and again in the browser after every pick.
+import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import ViewSwitch from '../components/ViewSwitch.astro';
+import { getExplore } from '../lib/explore';
+import { view, REST, FACETS } from '../lib/explore-view';
+
+const data = await getExplore();
+const v = view(data, REST);
+---
+
+<Base title="explore" count={{ keep: [...FACETS.map(([f]) => f), 'search', 'sort'] }}>
+  <SiteHeader>
+    <ViewSwitch view="explore" total={data.apps.length} />
+  </SiteHeader>
+  <main class="explore">
+    <div class="xcols" id="xcols">
+      {/* marks the page as scripted before first paint, so a phone never shows the cards open and then folds them into buttons */}
+      <script is:inline>document.getElementById('xcols').classList.add('xjs');</script>
+      <div class="xleft">
+        <div class="xtabs" id="xtabs" role="group" aria-label="filters" set:html={v.tabs} />
+        <div class="xwidgets" id="xwidgets" data-open={v.open} set:html={v.widgets} />
+      </div>
+      <aside class="xpad" aria-label="results">
+        <span class="xpencil" aria-hidden="true"><svg viewBox="0 0 27 16" fill="none" stroke="#2b2d6b" stroke-width="2" stroke-linejoin="round"><path d="M1.5 8L26 1v14z" fill="#fff0e8"/><path d="M1.5 8l8-2.3v4.6z" fill="#2b2d6b"/></svg><i></i><span class="xferrule"></span><span class="xeraser"></span></span>
+        <p class="xhead"><b id="xheading">{v.heading}</b><span id="xcount" aria-live="polite">{v.count}</span></p>
+        <div class="xsearch"><label for="xq">search</label><input id="xq" type="search" placeholder="name, maker, tagline, tool" autocomplete="off" /></div>
+        <div class="xchips" id="xchips" set:html={v.chips} />
+        <div class="xsort" id="xsort" set:html={v.sort} />
+        <ol class="xlist" id="xlist" set:html={v.list} />
+      </aside>
+    </div>
+    <script type="application/json" id="xdata" set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />
+  </main>
+  <SiteFooter />
+</Base>
+
+<script>
+  import { view, FACETS, SORTS, REST, type XData, type XState } from '../lib/explore-view';
+
+  const $ = (id: string) => document.getElementById(id)!;
+  const data: XData = JSON.parse($('xdata').textContent!);
+  const input = $('xq') as HTMLInputElement;
+  const phone = matchMedia('(max-width: 900px)');
+  const KEYS = [...FACETS.map(([f]) => f as string), 'search', 'sort'];
+  let state: XState = { ...REST };
+
+  // the pick, the search and the sort live in the url's query (?about=maps&search=tea), so a filtered view can be linked
+  // to, is still there after going to an app and back, and is counted under that url when someone lands on it (Beacon's `keep`)
+  function fromUrl() {
+    const p = new URLSearchParams(location.search);
+    state = { ...REST, q: p.get('search') ?? '', sort: SORTS.some((s) => s[0] === p.get('sort')) ? p.get('sort')! : REST.sort };
+    for (const [f] of FACETS) {
+      const k = p.get(f);
+      if (k && data.opts[f].some((o) => o.k === k)) { state.sel = { [f]: [k] }; break; }
+    }
+    input.value = state.q;
+  }
+  function toUrl() {
+    // anything else in the query (?ref=…, ?flat) is left as it is
+    const p = new URLSearchParams(location.search);
+    for (const k of KEYS) p.delete(k);
+    for (const [f] of FACETS) if (state.sel[f]?.length) p.set(f, state.sel[f][0]);
+    if (state.q.trim()) p.set('search', state.q.trim());
+    if (state.sort !== REST.sort) p.set('sort', state.sort);
+    const query = p.toString().replace(/=(?=&|$)/g, '');
+    if (query !== location.search.slice(1)) history.replaceState(null, '', location.pathname + (query ? '?' + query : '') + location.hash);
+  }
+  function openSort(open: boolean) {
+    state.sortOpen = open;
+    const s = $('xsort');
+    s.classList.toggle('open', open);
+    s.querySelector('[data-sorttoggle]')!.setAttribute('aria-expanded', String(open));
+    ($('xsortopts') as HTMLElement).inert = !open;
+  }
+  // the cards and the map are updated in place, never rebuilt: the same shape comes back from every render, so only the
+  // attributes and numbers that changed are touched. Rebuilding re-made the map's <img> on every pick, which made the
+  // map flicker and shift, and dropped keyboard focus from the button just pressed
+  function sync(a: Element, b: Element) {
+    for (const { name, value } of [...b.attributes]) if (a.getAttribute(name) !== value) a.setAttribute(name, value);
+    for (const { name } of [...a.attributes]) if (!b.hasAttribute(name)) a.removeAttribute(name);
+    const from = [...a.childNodes], to = [...b.childNodes];
+    if (from.length !== to.length || from.some((n, i) => n.nodeName !== to[i].nodeName)) return void (a.innerHTML = b.innerHTML);
+    from.forEach((n, i) => (n instanceof Element ? sync(n, to[i] as Element) : n.nodeValue !== to[i].nodeValue && (n.nodeValue = to[i].nodeValue)));
+  }
+  function patch(el: HTMLElement, html: string) {
+    const t = document.createElement('template');
+    t.innerHTML = html;
+    const from = [...el.children], to = [...t.content.children];
+    if (from.length !== to.length) return void (el.innerHTML = html);
+    from.forEach((n, i) => sync(n, to[i]));
+  }
+  function render() {
+    const v = view(data, state);
+    patch($('xtabs'), v.tabs);
+    $('xwidgets').dataset.open = v.open;
+    patch($('xwidgets'), v.widgets);
+    $('xheading').textContent = v.heading;
+    $('xcount').textContent = v.count;
+    $('xchips').innerHTML = v.chips;
+    $('xsort').className = 'xsort' + (state.sortOpen ? ' open' : '');
+    $('xsort').innerHTML = v.sort;
+    $('xlist').innerHTML = v.list;
+    $('xlist').scrollTop = 0;
+    toUrl();
+  }
+
+  $('xcols').addEventListener('click', (e) => {
+    const b = (e.target as Element).closest('button');
+    if (!b) return;
+    const d = b.dataset;
+    if (d.open) state.open = state.open === d.open ? null : d.open;
+    else if (d.f && d.k) {
+      // one pick at a time across every card; picking the current one clears it. On a phone the card folds away again
+      state.sel = state.sel[d.f]?.includes(d.k) ? {} : { [d.f]: [d.k] };
+      state.all = false;
+      if (b.closest('#xwidgets') && phone.matches) state.open = null;
+    } else if ('reset' in d) { state.sel = {}; state.q = ''; state.all = false; input.value = ''; }
+    else if ('all' in d) state.all = true;
+    else if (d.sort) { state.sort = d.sort; render(); void $('xsort').offsetWidth; openSort(false); return; }
+    else if ('sorttoggle' in d) return openSort(!state.sortOpen);
+    else return;
+    render();
+  });
+  input.addEventListener('input', () => { state.q = input.value; state.all = false; render(); });
+  addEventListener('popstate', () => { fromUrl(); render(); });
+  fromUrl();
+  if (KEYS.some((k) => new URLSearchParams(location.search).has(k))) render();
+</script>

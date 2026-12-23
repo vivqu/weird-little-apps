@@ -2,6 +2,7 @@ name: RecipeTables
 tagline: recipes redesigned as tables
 url: https://recipetables.com/
 form_factor: web
+about: tools
 by:
   - name: Juan Buis
     url: https://juanbuis.com

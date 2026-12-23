@@ -2,6 +2,7 @@ name: The Book Prize Index
 tagline: index of nonfiction book prizes
 url: https://book-prize-index.vercel.app/
 form_factor: web
+about: books
 by:
   - name: Benjamin Breen
     url: https://benjaminpbreen.com/

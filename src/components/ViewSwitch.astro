@@ -1,22 +1,36 @@
 ---
-// The index header's right side: the expanded / compact switch with the count under it.
+// The header's right side: the expanded / compact switch, the map that opens the explore page, and a line under them
+// (the count and what order the list is in; on the explore page, its own line from site.yaml).
 import { pageHref } from '../lib/apps';
+import { getSite } from '../lib/site';
 
 interface Props {
-  view: 'expanded' | 'compact';
-  page: number;
+  view: 'expanded' | 'compact' | 'explore';
+  page?: number;
   total: number;
 }
-const { view, page, total } = Astro.props;
+const { view, page = 1, total } = Astro.props;
 const views = [
   ['expanded', pageHref(page)],
   ['compact', pageHref(page, '/compact')],
 ] as const;
+const here = view === 'explore';
+const line = here ? (await getSite()).explore.line : 'latest added';
+const Explore = here ? 'span' : 'a';
 ---
 
 <div class="side">
   <nav class="viewswitch" aria-label="view">
     {views.map(([label, href]) => (label === view ? <b aria-current="true">{label}</b> : <a href={href}>{label}</a>))}
+    {/* a folded map under a magnifying glass: paper white as a link, sky blue with its shadow on the explore page itself */}
+    <Explore class="xexplore" title="explore" {...here ? { 'aria-current': 'page' } : { href: '/explore/' }}>
+      <svg viewBox="0 0 62 52" fill="none" stroke="#2b2d6b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="explore">
+        {here && <path d="M4 10l14-5 15 5 14-5v30l-14 5-15-5-14 5z" fill="#6fbcc0" stroke="none" transform="translate(3 3)" />}
+        <path class="xsheet" d="M4 10l14-5 15 5 14-5v30l-14 5-15-5-14 5z" /><path d="M18 5v30M33 10v30" />
+        <path d="M8 30c4-7 8-2 12-7s7-3 10-8" stroke-dasharray="1.5 3.2" /><path d="M35.5 10.5l5 5m0-5l-5 5" />
+        <circle cx="41.5" cy="26" r="6" fill="#fffaf7" fill-opacity=".85" /><path d="M45.9 30.4L52.5 37" stroke-width="3" />
+      </svg>
+    </Explore>
   </nav>
-  <p class="count">{total.toLocaleString('en')} apps · latest added</p>
+  <p class="count">{total.toLocaleString('en')} apps · {line}</p>
 </div>

@@ -57,6 +57,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   // lazy images below the fold only start loading once scrolled to; walk the page, wait for every image, then go back up
   await page.evaluate(async () => {
     for (let y = 0; y < document.body.scrollHeight; y += innerHeight) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 50)); }
+    // an image inside its own scroller (the explore page's notepad) is never scrolled to by the walk above: load it outright
+    for (const i of document.images) if (!i.complete) i.loading = 'eager';
     await Promise.all([...document.images].filter((i) => !i.complete).map((i) => new Promise((r) => { i.onload = i.onerror = r; })));
     scrollTo(0, 0);
   });

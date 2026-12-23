@@ -2,6 +2,7 @@ name: Isochronic Passage Chart for Travellers
 tagline: the distance you can travel in a given length of time
 url: https://isochronic-passage-chart.netlify.app/
 form_factor: web
+about: maps
 by:
   - name: Ethan Mollick
     url: https://www.oneusefulthing.org

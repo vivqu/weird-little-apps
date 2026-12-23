@@ -2,6 +2,7 @@ name: ttyl
 tagline: send a voice message to your future self
 url: https://www.talktyl.com/
 form_factor: [web, ios]
+about: music
 by:
   - name: Robinson Greig
     url: https://www.robinsongreig.com/

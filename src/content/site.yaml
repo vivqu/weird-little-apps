@@ -15,7 +15,7 @@ motto: Make the weird thing. The right people will find it.
 
 # the status block on the about page; {apps} becomes "43 apps", linked to the index
 status: collected {apps}
-next: filtering and searching
+next: social media accounts
 
 # the suggestion box at /suggest/ (see .claude/FORM.md). `endpoint` is the Apps Script web app's /exec url;
 # until it's set the page says the box isn't out yet and nothing links to it
@@ -30,3 +30,23 @@ suggest:
 # Leave it out and nothing is sent. Only production builds render it (CI, or WLA_STATS=1 npm run build)
 stats:
   goatcounter: https://vivqu.goatcounter.com
+
+# the explore page (/explore/). `line` sits under the view switch. `about` is the subjects card, in this order; an
+# entry picks one with `about: <id>`. `places` are the pins on the map: x / y are percent of the map's width and
+# height from its top left; `anywhere: true` is the dashed marker in the corner. An entry picks one with `place: <id>`
+explore:
+  line: have a rummage around
+  about:
+    - { id: maps, label: maps & places }
+    - { id: books, label: books & reading }
+    - { id: music, label: music & sound }
+    - { id: art, label: art & making }
+    - { id: outdoors, label: the outdoors }
+    - { id: play, label: just for fun }
+    - { id: tools, label: handy tools }
+    - { id: odds, label: collections }
+  places:
+    - { id: usa, label: united states, x: 22.2, y: 27.1 }
+    - { id: nyc, label: new york city, x: 29.4, y: 25.8 }
+    - { id: uk, label: united kingdom, x: 49.4, y: 15.8 }
+    - { id: here, label: wherever you are, anywhere: true }

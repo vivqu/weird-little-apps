@@ -2,6 +2,7 @@ name: Planetwurst
 tagline: world atlas of sausages
 url: https://planetwurst.com/
 form_factor: web
+about: maps
 by: { name: Rade Kolbas, url: https://github.com/radekolbas }
 why: collecting things (sausages) is an innate human trait.
 created: 2026-03

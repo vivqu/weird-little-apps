@@ -10,8 +10,9 @@ interface Props {
   title?: string;
   description?: string;
   class?: string;
-  /** what the counting pixel records instead of this page's path: an event, for the /go/ hop */
-  count?: { path: string; event?: boolean };
+  /** what the counting pixel records instead of this page's path: an event, for the /go/ hop. `keep` names query
+      params that are counted as part of the path (the explore page's filters: /explore/?about=maps) */
+  count?: { path?: string; event?: boolean; keep?: string[] };
   /** the picture a link to this page unfurls with (Open Graph / Twitter card); a site-relative or absolute url */
   image?: { src: string; width: number; height: number; alt?: string };
 }
@@ -63,6 +64,6 @@ const imageUrl = new URL(image.src, Astro.site);
   </head>
   <body class={cls}>
     <slot />
-    <Beacon path={count?.path ?? Astro.url.pathname} title={fullTitle} event={count?.event} />
+    <Beacon path={count?.path ?? Astro.url.pathname} title={fullTitle} event={count?.event} keep={count?.keep} />
   </body>
 </html>

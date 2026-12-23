@@ -2,6 +2,8 @@ name: Isometric NYC
 tagline: new york city as pixel art
 url: https://cannoneyed.com/isometric-nyc/
 form_factor: web
+about: maps
+place: nyc
 by:
   - name: Andy Coenen
     url: https://cannoneyed.com

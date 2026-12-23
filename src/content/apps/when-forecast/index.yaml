@@ -2,6 +2,7 @@ name: WHEN
 tagline: prediction markets timeline of the future
 url: https://when.val.run/
 form_factor: web
+about: tools
 by:
   - name: Charlie Molthrop
     url: https://x.com/CharlieMolthrop

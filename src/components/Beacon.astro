@@ -11,8 +11,10 @@ interface Props {
   path: string;
   title?: string;
   event?: boolean;
+  /** query params that belong to the page counted: with JS, a view of /explore/?about=maps is recorded under that path */
+  keep?: string[];
 }
-const { path, title, event = false } = Astro.props;
+const { path, title, event = false, keep } = Astro.props;
 const origin = (await getSite()).stats?.goatcounter;
 const live = !!origin && !!(process.env.CI || process.env.WLA_STATS);
 const src = origin ? new URL('/count', origin) : undefined;
@@ -26,13 +28,19 @@ if (src) {
 {
   live && src && (
     <>
-      <script is:inline data-count={src.href}>
+      <script is:inline data-count={src.href} data-keep={keep?.join(',')}>
         (() => {
           const s = document.currentScript;
           const u = new URL(s.dataset.count);
           u.searchParams.set('r', document.referrer);
           u.searchParams.set('s', [screen.width, screen.height, devicePixelRatio || 1].join(','));
           if (location.search) u.searchParams.set('q', location.search);
+          if (s.dataset.keep) {
+            const have = new URLSearchParams(location.search);
+            const kept = new URLSearchParams();
+            for (const k of s.dataset.keep.split(',')) if (have.has(k)) kept.set(k, have.get(k));
+            if ([...kept].length) u.searchParams.set('p', u.searchParams.get('p') + '?' + kept);
+          }
           const i = new Image(1, 1);
           i.className = 'beacon';
           i.alt = '';

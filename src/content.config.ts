@@ -46,6 +46,8 @@ const quote = z.object({
   media: z.boolean().optional(),
 });
 
+const slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'a lowercase slug, dashes between words');
+
 const apps = defineCollection({
   loader: glob({
     pattern: '*/index.{yaml,yml}',
@@ -64,6 +66,11 @@ const apps = defineCollection({
       url: z.url(),
       form_factor: z.union([z.enum(FORM_FACTORS), z.array(z.enum(FORM_FACTORS)).min(1)]).transform(asList),
       by: z.union([person, z.array(person).min(1)]).transform(asList),
+      // the explore page's two hand-assigned facets: what the app is about, and the place it is about (not where it was
+      // made). Each is an id from `explore.about` / `explore.places` in site.yaml; the explore page fails the build on an
+      // id that isn't listed there. Without `about` the app is under no subject; without `place`, under "no place"
+      about: slug.optional(),
+      place: slug.optional(),
       why: z.string().min(1),
       collected: z.coerce.date(),
 
@@ -140,6 +147,14 @@ const site = defineCollection({
       .optional(),
     // the counting pixel (.claude/ANALYTICS.md): the GoatCounter site, https://<code>.goatcounter.com. Without it nothing is sent
     stats: z.object({ goatcounter: z.url().nullish() }).optional(),
+    // the explore page (/explore/): its header line, the "about" subjects in card order, and the places on the map.
+    // A place has `x` / `y` (percent of the map's width and height, from its top left) or `anywhere: true`, which is
+    // the dashed marker in the map's corner for apps that work from wherever the reader is
+    explore: z.object({
+      line: z.string().min(1),
+      about: z.array(z.object({ id: slug, label: z.string().min(1) })).min(1),
+      places: z.array(z.object({ id: slug, label: z.string().min(1), x: z.number().min(0).max(100).optional(), y: z.number().min(0).max(100).optional(), anywhere: z.boolean().optional() })),
+    }),
   }),
 });
 
