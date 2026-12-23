@@ -1,4 +1,4 @@
-// Usage: node scripts/screenshot.mjs [path] [--dark] [--mobile] [--all] [--out file.png] [--url http://host:port] [--dist dir]
+// Usage: node scripts/screenshot.mjs [path] [--dark] [--mobile] [--all] [--map] [--out file.png] [--url http://host:port] [--dist dir]
 // Serves dist/ from an in-process static server (run `npm run build` first), unless --url is given. --dist dist-dev
 // serves the build that includes hidden entries (`WLA_SHOW_HIDDEN=1 npm run build` writes there).
 // --all, on a detail page, also clicks through every thumbnail: one screenshot of the mat per capture
@@ -65,6 +65,13 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: out, fullPage: true });
   console.log(out);
+  // --map: on /explore, also save the unfolded map on its own (the phone's map is behind its "where" button)
+  if (flag('--map')) {
+    if (mobile) { await page.locator('.xtab[data-open=where]').click(); await page.waitForTimeout(200); }
+    const file = out.replace(/\.png$/, '-map.png');
+    await page.locator('.xmapsheet').screenshot({ path: file });
+    console.log(file);
+  }
   if (flag('--all')) {
     const labels = page.locator('.thumbs label');
     const n = await labels.count();

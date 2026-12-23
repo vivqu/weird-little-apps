@@ -1,6 +1,6 @@
 # Adding or updating an app
 
-One entry in `src/content/apps/<id>/`. Step 1 is the creator's; 2-7 are the agent's, in order. Fields: `src/content/README.md`.
+One entry in `src/content/apps/<id>/`. Step 1 is the creator's; 2-8 are the agent's, in order. Fields: `src/content/README.md`.
 Screenshot rules: `UPLOAD.md`. The user commits. **Never edit `tagline` or `why`**: they are hand-curated. Only the creator
 changes them.
 
@@ -79,7 +79,7 @@ Fill `links`, `quotes`, `recs`:
   either: the player is a fixed 16:9 box.
 - Coverage → `recs: { title, url, by, date }`, `by` = the outlet only ("The Verge", never "Author for The Verge"). Oldest first; undated ones last. HN threads, press, personal blogs. Skip link-only
   posts. English only: a rec, quote or link in another language is left out, however good the outlet.
-- Facts with no field (models used, etc.) go in as a maker's quote, not a new field; tags come last, step 7.
+- Facts with no field (models used, etc.) go in as a maker's quote, not a new field; tags come last, step 8.
 
 Fetching (WebFetch is blocked for most of these):
 
@@ -105,15 +105,43 @@ then add `--dist dist-dev`; dist/ stays the production build. `--all` clicks eve
 saves `…-N.png` per capture and flags `NOT INSIDE THE STAGE` / `OFF-CENTRE`. Read the PNGs: nothing cropped, phone narrow and
 centred, wider capture letterboxed. Check the index tile once (`node scripts/screenshot.mjs /`).
 
-## 6. Before handing back
+## 6. File it on the explore page (agent)
+
+Two optional lines put the app on `/explore/` (fields: `src/content/README.md`; the lists live under `explore:` in
+`src/content/site.yaml`):
+
+- `about: <id>`: the one subject it is filed under, from `explore.about`. Pick the closest; if none fits, say so in the
+  report and leave the line out, don't invent an id (the build rejects it). A new subject is the creator's call.
+- `place: <id>`: only when the app is about a place (not where it was made), from `explore.places`; `here` when it works
+  from wherever the reader is. Omit otherwise. A place that isn't listed yet: propose it in the report with its `x` / `y`
+  (percent of the map from its top left) and wait for the creator before adding it to `site.yaml`.
+
+Then check the page, every time, even when neither line was added (a new entry changes every count):
+
+```sh
+npm run build && node scripts/screenshot.mjs /explore --map && node scripts/screenshot.mjs /explore --mobile --map
+```
+
+(`--dist dist-dev` after a `WLA_SHOW_HIDDEN=1` build for a hidden entry.) Read `screenshots/_explore.png`: the new app in the
+notepad with its thumbnail (a phone capture as a small slab), its line reading `runs on · subject · month`, the cards'
+counts up by one where expected, three cards a row with "made with" full width under them. Read both
+`…-map.png` files for: pins overlapping each other or covering a label, a pin grown large enough to hide its coast, the
+"wherever you are" marker clear of the first fold, each legend entry inside one panel.
+
+**Always send the creator the map screenshot** (`screenshots/_explore-map.png`, and the phone one if it looks different in
+a way that matters) in the hand-back, so they can decide whether the place labels or pin positions need tuning. Say what
+changed on it (which pin's count moved, any new place) and anything that looked crowded.
+
+## 7. Before handing back
 
 - Reviewed and ready to publish: remove `hidden: true`. Leave it on anything still unreviewed.
 
 - `git status`: old screenshots deleted, no stray PNGs, nothing outside the entry folder unless the task was code.
 - Links resolve (`curl -sI`). `url` is the live app, not the writeup.
-- Report sizes before/after, anything guessed (slug titles, dates), anything to eyeball in a real browser.
+- Report sizes before/after, anything guessed (slug titles, dates, the `about` / `place` picked), anything to eyeball in a real browser.
+- The explore map screenshot from step 6 is attached or linked. If tags (step 8) change afterwards, the "made with" counts move: rebuild and re-read `/explore` once more.
 
-## 7. Tags (agent, last)
+## 8. Tags (agent, last)
 
 Scan what the entry now links to for `tags` (conventions in `src/content/README.md`): the maker's writeup, a methodology /
 about / "how it was built" page (look for one even if nothing links it yet: `/methodology`, `/about`, `/why`, `/faq`), the

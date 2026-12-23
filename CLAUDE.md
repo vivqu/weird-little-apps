@@ -56,6 +56,7 @@ node scripts/screenshot.mjs --mobile        # 390x844 viewport
 node scripts/screenshot.mjs /apps/foo       # another route
 node scripts/screenshot.mjs --url http://localhost:4321   # use an already-running server
 node scripts/screenshot.mjs /apps/foo --all   # also one shot of the mat per capture, with an inside / centred check
+node scripts/screenshot.mjs /explore --map    # also the explore page's map on its own (…-map.png); with --mobile, the phone's
 node scripts/screenshot.mjs /apps/foo --dist dist-dev   # screenshot a hidden entry from the WLA_SHOW_HIDDEN build
 ```
 
