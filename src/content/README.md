@@ -44,8 +44,10 @@ Optional:
   - a year `2024`, a month `2024-06`, or a date `2024-06-01`
   - shown as "2024", "jun 2024" or "1 jun 2024"; "date unknown" when absent
 - `curator`: defaults to Vivian Qu; omit
-- `submitted_by`: who sent it in through the suggestion box, when that wasn't the curator; a name or `{ name, url }`
-  - shown as "suggested by" on the museum label's credit line
+- `submitted`: an app that came in through the suggestion box, when the sender wasn't the curator. Puts a postmarked postcard on the museum label's corner (the note on two ruled lines, "from <name>" beside it, linking to `/suggest/`) and a "sent in by … through the suggestion box" line in the feed
+  - `by`: who sent it, a name or `{ name, url }` (the name is not linked on the card; a `url` is kept for the record)
+  - `sent_note`: the words on the card's two ruled lines, about 14 characters each (wrapped for you, or use line breaks); "from the suggestion box" when left out
+  - `stamp`: the stamp the sender picked (the sheet's `stamp` column): `star`, `squiggle`, `heart` or `sun`; sun when left out
 - `price`: what it costs, written as shown: `$2.99`, `£1.49`
   - changes the visit button: `$2.99 on the App Store ↗`, `$2.99 on Google Play ↗`; for any other url, `visit · $2.99 ↗`
   - omit when free
@@ -61,7 +63,7 @@ Optional:
   - for open source: `- { label: source code, url: https://github.com/someone/app }`
   - a bare url (labelled from its hostname; `x.com` → "twitter") or `{ label, url }`
 - `quotes`: the maker's own words, a list of `{ text, url, by, date }`
-  - copy the text exactly; `url` is where it came from
+  - copy the text exactly; `url` is where it came from, and is optional: leave it out for words the maker sent directly (the "source" link is dropped)
   - for line breaks write it as a block (`text: |`); each line becomes its own paragraph
   - `by` defaults to the first maker; `date` is optional
   - `embed: true` shows the post itself instead of the text, for a Threads, X or Bluesky post url; the text stays as the fallback when the provider's script doesn't load, and on viewports under 616px, where the cards don't fit. This is the site's one third-party script, loaded only on that page. A Bluesky url must be the DID form, `https://bsky.app/profile/did:plc:…/post/…` (the build says so otherwise): `embed.bsky.app/oembed?url=<the post>` returns it, and bsky.app opens it like the handle form. For a YouTube video url it shows the player instead (a plain iframe, no script, at every width); the text becomes the player's accessible title

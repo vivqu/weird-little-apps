@@ -37,7 +37,8 @@ const rec = z
 // the maker's own words (or, nested as a quote's `post`, someone else's that the maker's words lead into)
 const quote = z.object({
   text: z.string().min(1),
-  url: z.url(),
+  // where the words came from; optional, for words the maker sent the curator directly (no "source" link then)
+  url: z.url().optional(),
   by: z.string().optional(),
   date: z.coerce.date().optional(),
   // show the post itself (Threads or X, via the provider's script; the text stays as the fallback) or the video (YouTube; the text is the player's title)
@@ -77,8 +78,15 @@ const apps = defineCollection({
       // yaml gives `2024` as a number, `2024-06` as a string and `2024-06-01` as a Date
       created: z.union([z.number().int(), z.string().regex(/^\d{4}(-\d{2})?$/), z.date()]).optional(),
       curator: person.default({ name: 'Vivian Qu' }),
-      // who sent it in through /suggest/, when that wasn't the curator; shown on the museum label's credit line
-      submitted_by: person.optional(),
+      // an app that came in through /suggest/, when the sender wasn't the curator: draws a postmarked postcard on the
+      // museum label's corner and a line in the feed.
+      //   by: who sent it, a name or { name, url }
+      //   sent_note: the words on the card's two ruled lines (about 14 characters each, wrapped by the page or split at the
+      //     yaml's line breaks); "from the suggestion box" when left out
+      //   stamp: the stamp the sender picked (the sheet's `stamp` column); sun when left out
+      submitted: z
+        .strictObject({ by: person, sent_note: z.string().min(1).optional(), stamp: z.enum(['star', 'squiggle', 'heart', 'sun']).optional() })
+        .optional(),
       // shown on the visit button as written: "$2.99", "£1.49", "free trial"; omit when free
       price: z.string().min(1).optional(),
       // not reviewed yet: left out of the build, except in `astro dev` or a build with WLA_SHOW_HIDDEN=1 (never on CI)

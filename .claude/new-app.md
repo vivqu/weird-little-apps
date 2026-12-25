@@ -28,6 +28,33 @@ read at the start of the session is stale by the time the research is done. Re-r
 write, and make targeted edits (Edit tool, one field at a time) rather than writing the whole file back from a heredoc
 or a Write call. Every line the task doesn't add stays byte-for-byte as it is in the working tree.
 
+**From the suggestion box.** An app that came in through `/suggest/` (a row in the curator's sheet; columns in
+`.claude/FORM.md`) carries that on its entry. The agent can't read the sheet: it uses only what the creator pastes or says
+when asking for the entry, and adds each of these at skeleton time when it was given, leaving out whatever wasn't:
+
+All three go in one `submitted:` block:
+
+```yaml
+submitted:
+  by: { name: Jane Doe, url: https://jane.example/ }
+  sent_note: from the suggestion box
+  stamp: heart
+```
+
+- `by`: the sheet's `from` and `contact` (a url only; an email address is private and never goes in the entry). The detail
+  page then shows a postmarked postcard "from <name>" on the label's corner, and the feed says "sent in … through the
+  suggestion box". When the creator says it was suggested but gives no sender, ask who rather than assuming it was the maker.
+- `stamp`: the sheet's `stamp` column (`star`, `squiggle`, `heart` or `sun`), the stamp the sender picked, drawn on the
+  postcard. Not given (rows from before 2026-12-25 have none): write `sun`, the default.
+- `sent_note`: the words on the postcard's two ruled lines, about 14 characters each. Write the default, `from the
+  suggestion box`, unless the creator gives other words, so the line is there for them to edit.
+- The sheet's `note` (why the sender likes it, or the maker's explanation): when the sender is the maker (`is maker: yes`),
+  it goes in verbatim as a `quote` with no `url`. From anyone else it is a lead for the research, not a quote.
+- The sheet's `links`: leads for step 3 (`links`, `recs`), checked like any other.
+
+Report which of these were set and from what, and check the postcard on the detail page in step 5 (desktop and
+`--mobile`: the note fits its two rules, the name fits beside the divider).
+
 ## 1. Screenshots (creator, unless they ask)
 
 - **The agent doesn't take or download screenshots unless the user asks for it.** No `capture.mjs`, no App Store / Google

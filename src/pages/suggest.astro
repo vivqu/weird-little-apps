@@ -14,7 +14,8 @@ const site = await getSite();
 const box = site.suggest;
 const endpoint = box?.endpoint ?? undefined;
 
-// the sheet of stamps beside the card. Decoration only: the radios sit outside the form and aren't posted
+// the sheet of stamps beside the card. The radios sit outside the form and post with it through their `form` attribute,
+// so the sheet records which stamp was picked (`stamp`; blank when nothing was picked and the page's script didn't run)
 const stamps = [
   { value: 'star', tone: 'lime', den: '5¢', text: 'priority' },
   { value: 'squiggle', tone: 'sky', den: '10¢', text: 'air mail' },
@@ -69,7 +70,7 @@ const stamps = [
       {endpoint && (
         <fieldset class="stampsheet" aria-label="pick a stamp">
           {stamps.map((s) => (
-            <label><input type="radio" name="stamp" value={s.value} /><Stamp shape={s.value} tone={s.tone} den={s.den} text={s.text} /></label>
+            <label><input type="radio" name="stamp" value={s.value} form="card-form" /><Stamp shape={s.value} tone={s.tone} den={s.den} text={s.text} /></label>
           ))}
         </fieldset>
       )}

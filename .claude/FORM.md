@@ -23,7 +23,9 @@ Web3Forms (250/mo, no Sheet), Astro Actions (needs a server adapter; GitHub Page
    # {"ok":true}; a "suggestions" tab appears with a header row and one row
    ```
 
-Columns: `when`, then `FIELDS` in order, then `published`, which the script never writes. The
+Columns: `when`, then `FIELDS` in order, then `published`, which the script never writes. `stamp` was added to
+`FIELDS` on 2026-12-25: the header row is only written to an empty sheet, so on the live sheet insert a `stamp`
+column by hand between `ref` and `published` before deploying the new version, or the stamp lands under `published`. The
 curator fills it with the `/apps/<id>/` url once an entry is live.
 
 Script edits are not live until Deploy → Manage deployments → edit → New version → Deploy.
@@ -34,7 +36,7 @@ The URL does not change.
 ```js
 const SHEET = 'suggestions';
 const NOTIFY = '';   // email for an alert per row, or ''
-const FIELDS = ['url', 'note', 'links', 'maker', 'from', 'contact', 'ref'];
+const FIELDS = ['url', 'note', 'links', 'maker', 'from', 'contact', 'ref', 'stamp'];
 const MAX = 2000;
 const SITE = 'https://weirdlittleapps.com/';
 
@@ -91,7 +93,8 @@ Artifact, version 19, ~26 rounds of comments; form, sent and error states). The 
   what impressed you), `links` (textarea: a launch post, a writeup), `maker` (checkbox: i made it),
   `from` (name or handle), `contact` (a way to reach you or a site to credit), `ref` hidden, filled
   from `?ref=`. No uploads, no tags (the curator derives tags from `links`). The stamp the visitor picks is
-  decoration only: it isn't posted or recorded.
+  posted as `stamp` (`star`, `squiggle`, `heart` or `sun`; the star when none was picked, blank without JS), so
+  the entry's postcard can carry the same one.
 - The card: heading and two notes on the left, "post card", the stamp corner and the address lines
   on the right at a fixed height; a sheet of four stamps beside the card (above it under 68rem); on
   phones the heading, then the address half, then the notes. Sent: the card locks as filled in with
@@ -102,9 +105,9 @@ Artifact, version 19, ~26 rounds of comments; form, sent and error states). The 
   on `ok` replace the form with a thank-you; on failure show the error and keep the form.
 - Verify: `npm run build`, `node scripts/screenshot.mjs /suggest` and `--mobile`, one real
   submission.
-- Schema: add optional `submitted_by: {name, url}` to `index.yaml`, rendered on the museum card.
+- Schema: an optional `submitted:` block in `index.yaml` (`by`, `sent_note`, `stamp`; originally a lone `submitted_by`), drawn as a postcard on the museum card.
 - Docs: CLAUDE.md "Keep it small" and PLAN.md gain the client-JS exception; PLAN.md routes table
-  gains `/suggest/`; `src/content/README.md` documents `suggest.*` and `submitted_by`; `site.yaml`
+  gains `/suggest/`; `src/content/README.md` documents `suggest.*` and `submitted`; `site.yaml`
   `next` updated.
 
 ## Gotchas

@@ -164,8 +164,9 @@ const EMBEDS: [RegExp, (url: URL, a: App) => Embed][] = [
   [/(^|\.)bsky\.app$/, (url, a) => ({ cls: 'bluesky-embed', attrs: { 'data-bluesky-uri': bskyUri(a, url) }, script: 'https://embed.bsky.app/static/embed.js' })],
   [/(^|\.)(youtube\.com|youtu\.be)$/, (url) => ({ iframe: `https://www.youtube-nocookie.com/embed/${videoId(url)}` })],
 ];
-export const embedFor = (a: App, q: { url: string; embed?: boolean }): Embed | undefined => {
+export const embedFor = (a: App, q: { url?: string; embed?: boolean }): Embed | undefined => {
   if (!q.embed) return;
+  if (!q.url) throw new Error(`${a.id}: embed: true needs a url (the post or video to show)`);
   const url = new URL(q.url);
   const hit = EMBEDS.find(([re]) => re.test(url.hostname));
   if (!hit) throw new Error(`${a.id}: embed: true needs a Threads, X or Bluesky post url or a YouTube video url, got ${q.url}`);

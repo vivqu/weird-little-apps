@@ -22,12 +22,21 @@ const note = (why: string) => esc(why).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a
 const WORDS_MAX = 200;
 const VIDEO = /(^|\.)(youtube\.com|youtu\.be)$/;
 function words(a: App) {
-  const q = (a.quotes ?? []).find((q) => !q.post && !VIDEO.test(new URL(q.url).hostname));
+  const q = (a.quotes ?? []).find((q) => !q.post && !(q.url && VIDEO.test(new URL(q.url).hostname)));
   if (!q) return;
   let text = q.text.replace(/\s+/g, ' ').trim();
   if (text.length > WORDS_MAX) text = text.slice(0, text.lastIndexOf(' ', WORDS_MAX)).replace(/[\s,;:.!?…-]+$/, '') + '…';
   const who = `${q.by ?? a.by[0].name}${q.date ? `, ${fmtDate(q.date)}` : ''}`;
-  return `<p>maker’s words: “${esc(text)}” <a href="${esc(q.url)}">— ${esc(who)}</a></p>`;
+  return `<p>maker’s words: “${esc(text)}” ${q.url ? `<a href="${esc(q.url)}">— ${esc(who)}</a>` : `— ${esc(who)}`}</p>`;
+}
+
+// an app that came in through the suggestion box (`submitted`): a plain line saying so, with the box linked so a reader
+// can send one too. "the maker" when the sender is one of the makers, whose name is already on the line above
+function sent(a: App, site: URL) {
+  const from = a.submitted?.by;
+  if (!from) return;
+  const who = a.by.some((m) => m.name === from.name) ? 'the maker' : esc(from.name);
+  return `<p>sent in by ${who} through the <a href="${new URL('/suggest/?ref=feed', site).href}">suggestion box</a></p>`;
 }
 
 // Links out of an item: the entry's page tagged `?ref=feed`, so GoatCounter credits the visit to the feed (the counting pixel
@@ -48,6 +57,7 @@ async function item(a: App, site: URL, pubDate: Date) {
     // so a bare blockquote above "maker’s words" would read as the maker's too
     `<p>curator’s note: ${note(a.why)}</p>`,
     words(a),
+    sent(a, site),
     `<p><a href="${esc(visits(a)[0].href)}">visit ${esc(host(a))}</a> · <a href="${entry}">see it in the collection</a></p>`,
   ].filter(Boolean).join('\n');
   return {
