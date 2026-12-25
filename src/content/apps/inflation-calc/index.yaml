@@ -1,0 +1,30 @@
+name: Inflation Calc
+tagline: Mad Men money in today's dollars
+url: https://inflation.pre2k.com/
+form_factor: web
+about: tools
+place: usa
+by:
+  - name: Bryan Allison
+    url: https://pre2k.com/
+submitted:
+  by: { name: Bryan Allison, url: https://pre2k.com/ }
+  sent_note: from the suggestion box
+  stamp: sun
+why: sometimes you just need a simple tool that gets the job done! love that this was built with real data for watching Mad Men 💵
+collected: 2026-12-25T11:16:57Z
+
+created: 2026-03
+quotes:
+  - text: |-
+      A few months ago, I decided to re-watch every episode of "Mad Men." I kept having to look up how much $25 (or whatever amount) was in today's dollars. Yes, I could use publicly available websites for this, but I built a little app that looks up the U.S. Bureau of Labor Statistics numbers and has a chart of each year depicted by season. It is very single-purpose but was fun to build! And I have saved it to my iPhone screen so it works like an app, even though it's a website.
+
+screenshots:
+  - image: ./landing.jpg
+    alt: the inflation calc form on dark green, original year 1962 and compare year 2026 above a dollar amount of $100 and a calculate button, with a mad men table of seasons s1 to s7 and the years each covers
+    caption: how much is $100 in today's money?
+    taken: 2026-12-25
+  - image: ./result.jpg
+    alt: the same form after pressing calculate, a result box under the mad men table reading $100.00 in 1962 is worth $1,112.72 in 2026, 11.13× inflation
+    caption: much more than i thought!
+    taken: 2026-12-25
