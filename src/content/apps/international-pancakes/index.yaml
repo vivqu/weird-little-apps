@@ -4,6 +4,10 @@ url: https://internationalpancakes.com/
 form_factor: web
 about: maps
 by: { name: Matt Kirkland, url: https://mattkirkland.com/ }
+submitted:
+  by: { name: Matt Kirkland, url: https://mattkirkland.com/ }
+  sent_note: from the suggestion box
+  stamp: sun
 why: is this just a recommendation platform for niche food websites (see [sausages](/apps/planetwurst/))? i think i'm ok with that 🥞
 collected: 2026-11-22T11:02:03Z
 
