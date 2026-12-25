@@ -1,0 +1,45 @@
+name: Vibe 64
+tagline: vibe-code games on your phone
+url: https://apps.apple.com/us/app/vibe-64/id6846473558
+form_factor: ios
+about: play
+by:
+  - name: Dru Knox
+    url: https://www.drufball.com/
+why: as a mobile developer, I love the idea of vibe-coding mobile games straight from your phone. The UX is so fun and really takes advantage of the Duo form factor. [Play my game](https://www.drufball.com/vibe64/mJn7JYB6) in the app or on web!
+collected: 2026-12-25T13:36:46Z
+
+created: 2026-12
+tags: [vibe-coded, claude-code, claude]
+links:
+  - { label: website, url: https://www.drufball.com/druniverse/vibe64 }
+  - { label: writeup, url: https://www.drufball.com/posts/software-collectives-are-the-future }
+  - { label: how it was built, url: https://www.drufball.com/sessions/vibe64 }
+quotes:
+  - text: Vibe 64 is an app that lets me vibe code and play games directly from my phone, sharing them with friends without standing up a new website.
+    url: https://www.drufball.com/posts/software-collectives-are-the-future
+    date: 2026-12-23
+  - text: Neither one had a spec. Ever since Fable-class models showed up, I just dump everything in my head into a prompt, use whatever comes out, and then dump all my complaints back in.
+    url: https://www.drufball.com/posts/software-collectives-are-the-future
+    date: 2026-12-23
+screenshots:
+  - image: ./landing.jpg
+    alt: the vibe 64 logo in neon blue and lime over a pink synthwave grid on the left page, a library of three games on the right with christmas present catcher still building above snowball showdown and cookie catch
+    caption: vibe-code your own game
+    fold: book
+    taken: 2026-12-25
+  - image: ./game-start.jpg
+    alt: a prompt asking for a game where you move a basket to catch the presents santa drops down the chimney, the agent thinking beside a green polyhedron under an agent working badge
+    caption: let's make a new one
+    fold: book
+    taken: 2026-12-25
+  - image: ./edits.jpg
+    alt: a chat message asking why the game ended and for krampus to look like a furry monster, the agent on step 1 of 4, the dimmed game beside it reading a new best under an agent working badge
+    caption: feedback on gameplay
+    fold: book
+    taken: 2026-12-25
+  - image: ./gameplay.jpg
+    alt: the game's title screen, 'twas the night before christmas in serif type under santa's sleigh and the moon, a rhyme about krampus, and an elf holding a basket over snowy rooftops under tap to begin
+    caption: let's play!
+    fold: flat
+    taken: 2026-12-25

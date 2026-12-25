@@ -128,6 +128,17 @@ main { max-width: 72rem; margin: 0 auto; }
 .wall .tin .base .cover { top: 0; object-position: 50% 100%; border-bottom: 1.5px solid var(--rule); border-top: 0; border-radius: 0 0 8% 8% / 0 0 11% 11%; }
 .wall a:hover .tin { translate: 0 -1px; }
 .wall a:hover .tin .base { box-shadow: 4px 6px 0 var(--shadow-hover); }
+/* the same foldable held sideways (`fold: book`, a landscape capture, the hinge running top to bottom): half open like a book
+   stood on the desk, the two pages angled towards you. The tin's parts and rules, turned: lid = the left page, base = the
+   right, each a box of aspect-ratio r / 2 that its copy of the capture fills, object-position picking the left or right
+   half, so the seam is the capture's exact middle. Both pages stand, so both carry the hard shadow */
+.wall .tin.book { flex-direction: row; width: 82%; margin-block: 0; }
+.wall .tin.book :is(.lid, .base) { flex: 1 1 0; aspect-ratio: calc(var(--r) / 2); box-shadow: 4px 6px 0 var(--shadow); transition: box-shadow .25s ease; }
+.wall .tin.book .lid { padding: var(--pp) 0 var(--pp) var(--pp); border: 2px solid var(--rule); border-right: 0; border-radius: 1rem 2px 2px 1rem; transform: rotateY(28deg); transform-origin: right center; }
+.wall .tin.book .base { padding: var(--pp) var(--pp) var(--pp) 0; border-radius: 2px 1rem 1rem 2px; transform: rotateY(-28deg); transform-origin: left center; }
+.wall .tin.book .cover { left: var(--pp); top: var(--pp); width: calc(100% - var(--pp)); height: calc(100% - 2 * var(--pp)); aspect-ratio: auto; object-position: 0% 50%; border: 1.5px solid var(--rule); border-right: 0; border-radius: 11% 0 0 11% / 8% 0 0 8%; }
+.wall .tin.book .base .cover { left: 0; top: var(--pp); object-position: 100% 50%; border: 1.5px solid var(--rule); border-left: 0; border-radius: 0 11% 11% 0 / 0 8% 8% 0; }
+.wall a:hover .tin.book .lid { box-shadow: 4px 6px 0 var(--shadow-hover); }
 /* the same tin for websites that can't load css transforms: a page rasterizer that reads boxes, images and object-fit
    but flattens every transform to its bounding box turns the pose into two misaligned slabs. Such a reader proxies the
    page's images through its own host, which is the one thing the page can see from inside a sandboxed, script-less
@@ -139,11 +150,17 @@ main { max-width: 72rem; margin: 0 auto; }
 .wall .tin:is(:has(.cover[src^="https://destroy.spritefusion.com/"]), html.flat *) { box-sizing: content-box; width: auto; margin-block: 0; height: calc(100% - 0.5rem - 2 * var(--pp) - 4px); aspect-ratio: var(--r); perspective: none; transform: none; padding: var(--pp); border: 2px solid var(--rule); border-radius: 1rem; background: var(--bar); box-shadow: 4px 6px 0 var(--shadow); }
 .wall .tin:is(:has(.cover[src^="https://destroy.spritefusion.com/"]), html.flat *) :is(.lid, .base) { transform: none; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
 .wall .tin:is(:has(.cover[src^="https://destroy.spritefusion.com/"]), html.flat *) .cover { left: 0; top: 0; width: 100%; }
+.wall .tin.book:is(:has(.cover[src^="https://destroy.spritefusion.com/"]), html.flat *) { width: 80%; height: auto; }
+.wall .tin.book:is(:has(.cover[src^="https://destroy.spritefusion.com/"]), html.flat *) .cover { height: 100%; }
 /* the same foldable shut (`fold: closed`, a capture of the cover display): one slab at the capture's own shape, a phone's body
    with a flatter, squarer edge on the hinge side and a hole-punch camera top right where the phone has its island */
 .wall .phone.closed { width: auto; height: calc(100% - 2 * var(--pp)); aspect-ratio: var(--r); padding: 0.18rem 0.18rem 0.18rem 0.5rem; border-radius: 0.8rem 1.15rem 1.15rem 0.8rem; }
 .wall .phone.closed::before { top: 0.55rem; left: auto; right: 0.6rem; width: 0.36rem; translate: 0; border-radius: 50%; }
 .wall .phone.closed .cover { object-position: center; border-radius: 0.6rem 0.9rem 0.9rem 0.6rem; }
+/* the same foldable open and laid flat (`fold: flat`): one body at the capture's own shape, the open tin's corners, no island */
+.wall .phone.spread { width: auto; height: calc(100% - 2 * var(--pp)); aspect-ratio: var(--r); border-radius: 1rem; }
+.wall .phone.spread::before { content: none; }
+.wall .phone.spread .cover { object-position: center; border-radius: 8% / 5.5%; }
 /* a hidden entry (dev server / WLA_SHOW_HIDDEN only): a small dashed tag so it's obvious which ones aren't published */
 .draft { position: absolute; z-index: 3; top: -0.55rem; left: 0.6rem; display: inline-flex; align-items: center; gap: 0.35em; padding: 0.15rem 0.5rem 0.15rem 0.4rem; border-radius: 3px; background: var(--ink); font: 500 0.62rem var(--mono); letter-spacing: 0.1em; text-transform: uppercase; font-style: normal; color: var(--paper); transform: rotate(-3deg); }
 /* the little grey eye */
@@ -248,14 +265,24 @@ main { max-width: 72rem; margin: 0 auto; }
    in the instant the morph ends. Fading the two objects into each other was
    tried and dropped: short, it read as a cut; long, the slab showed whole below a tin that was still open. The poses are
    variables on the tin, so the flat mode below only has plain properties to override */
-.detail .tin { grid-area: 1 / 1; --r: var(--shot); --pp: var(--bz); --ro: 1.6rem; --rh: 3px; --shx: 8px; --shy: 10px; --shd: var(--shx) var(--shy) 0; --sl: calc(1.72% + var(--bz) + 2px - 0.0172 * (var(--bz) + var(--hp) + 4px)); --sr: calc(12.66% + var(--bz) + 2px - 0.1266 * (var(--bz) + var(--hp) + 4px)); --slh: calc(2.36% + var(--bz) + 2px - 0.0118 * (2 * var(--bz) + 4px)); --srh: calc(17.4% + var(--bz) + 2px - 0.087 * (2 * var(--bz) + 4px)); --pl: var(--hp); --lid: 0deg; --base: 0deg; --lidr: var(--sl) var(--sr) 0 0 / var(--slh) var(--srh) 0 0; --baser: 0 0 var(--sr) var(--sl) / 0 0 var(--srh) var(--slh); --seam: 0px; --lidcr: 1.72% 12.66% 0 0 / 2.36% 17.4% 0 0; --basecr: 0 0 12.66% 1.72% / 0 0 17.4% 2.36%; --geo: left var(--morph) ease-in-out, width var(--morph) ease-in-out, border-radius var(--morph) ease-in-out; position: relative; display: flex; flex-direction: column; width: calc((100% / var(--shot) + 1.6rem - 2 * var(--pp)) * min(var(--r), 0.75) + var(--pp) + var(--hp) + 4px); perspective: 1100px; opacity: 0; pointer-events: none; transition: opacity calc(var(--morph) * 0.35) ease calc(var(--morph) * 0.65), width var(--morph) ease-in-out; }
-.detail .mat:has(.pick.fold:checked) .tin { --pl: var(--pp); --lid: -24deg; --base: 56deg; --lidr: var(--ro) var(--ro) var(--rh) var(--rh); --baser: var(--rh) var(--rh) var(--ro) var(--ro); --seam: 2px; --lidcr: 8% 8% 0 0 / 11% 11% 0 0; --basecr: 0 0 8% 8% / 0 0 11% 11%; width: calc((100% / var(--shot) + 1.6rem + 4px) * 0.65); opacity: 1; pointer-events: auto; transition: opacity 0s, width var(--morph) ease-in-out; }
-.detail .mat:has(.pick.closed:checked) .tin { transition: opacity 0s linear var(--morph), width var(--morph) ease-in-out; }
+.detail .tin { grid-area: 1 / 1; --r: var(--shot); --pp: var(--bz); --ro: 1.6rem; --rh: 3px; --shx: 8px; --shy: 10px; --shd: var(--shx) var(--shy) 0; --sl: calc(1.72% + var(--bz) + 2px - 0.0172 * (var(--bz) + var(--hp) + 4px)); --sr: calc(12.66% + var(--bz) + 2px - 0.1266 * (var(--bz) + var(--hp) + 4px)); --slh: calc(2.36% + var(--bz) + 2px - 0.0118 * (2 * var(--bz) + 4px)); --srh: calc(17.4% + var(--bz) + 2px - 0.087 * (2 * var(--bz) + 4px)); --pl: var(--hp); --lid: 0deg; --base: 0deg; --lidr: var(--sl) var(--sr) 0 0 / var(--slh) var(--srh) 0 0; --baser: 0 0 var(--sr) var(--sl) / 0 0 var(--srh) var(--slh); --seam: 0px; --lidcr: 1.72% 12.66% 0 0 / 2.36% 17.4% 0 0; --basecr: 0 0 12.66% 1.72% / 0 0 17.4% 2.36%; --geo: left var(--morph) ease-in-out, width var(--morph) ease-in-out, border-radius var(--morph) ease-in-out; --lshd: 0 0 0; --turn: rotate var(--morph) ease-in-out, margin var(--morph) ease-in-out; position: relative; display: flex; flex-direction: column; width: calc((100% / var(--shot) + 1.6rem - 2 * var(--pp)) * min(var(--r), 0.75) + var(--pp) + var(--hp) + 4px); perspective: 1100px; opacity: 0; pointer-events: none; transition: opacity calc(var(--morph) * 0.35) ease calc(var(--morph) * 0.65), width var(--morph) ease-in-out, var(--turn); }
+.detail .mat:has(.pick.fold:checked) .tin { --pl: var(--pp); --lid: -24deg; --base: 56deg; --lidr: var(--ro) var(--ro) var(--rh) var(--rh); --baser: var(--rh) var(--rh) var(--ro) var(--ro); --seam: 2px; --lidcr: 8% 8% 0 0 / 11% 11% 0 0; --basecr: 0 0 8% 8% / 0 0 11% 11%; width: calc((100% / var(--shot) + 1.6rem + 4px) * 0.65); opacity: 1; pointer-events: auto; transition: opacity 0s, width var(--morph) ease-in-out, var(--turn); }
+/* two more poses of the same tin. Laid flat (`fold: flat`): lid and base both face-on at the open tin's size, as tall as the
+   stage, no seam line, the shadow whole (see .tin::before). On its side (`fold: book`, a landscape capture): the tin turned a
+   quarter, its halves the two pages of a book stood half open, both angled towards you and both carrying the hard shadow
+   (written turned, so it still falls down and to the right); the capture is turned the other way inside it (.cover.turn,
+   below), so it reads upright. The turned tin's layout box is still upright and taller than the stage, hence the negative
+   margins. Book ⇄ flat is then what the hand does: the device turns a quarter and opens out, one object throughout, the
+   picture cross-fading inside it. Flat, the tin is two halves edge to edge, and their seam shows as a hairline; so, as with
+   the shut slab, the frame takes over in the instant the morph ends (same size, corners and shadow) */
+.detail .mat:has(.pick.spread:checked) .tin { --lid: 0deg; --base: 0deg; --seam: 0px; --lidr: var(--ro) var(--ro) 0 0; --baser: 0 0 var(--ro) var(--ro); --shr: var(--ro); width: calc(((100% / var(--shot) + 1.6rem + 4px) - 2 * var(--pp) - 4px) * var(--r) + 2 * var(--pp) + 4px); opacity: 0; pointer-events: none; transition: opacity 0s linear var(--morph), width var(--morph) ease-in-out, var(--turn); /* gone once it is flat: the frame takes over, see `fold: flat` below */ }
+.detail .mat:has(.pick.book:checked) .tin { --lid: -28deg; --base: 28deg; --shd: calc(-1 * var(--shy)) var(--shx) 0; --lshd: var(--shd); rotate: -90deg; width: calc((100% / var(--shot) + 1.6rem + 4px) * 0.8); margin-block: calc((100% / var(--shot) + 1.6rem + 4px) * -0.1); }
+.detail .mat:has(.pick.closed:checked) .tin { transition: opacity 0s linear var(--morph), width var(--morph) ease-in-out, var(--turn); }
 .detail .mat:has(.pick.closed:checked) .frame { --fade: 0s; --fade-wait: var(--morph); }
 .detail .mat:has(.pick.fold:checked) .frame { --fade: 0s; --fade-wait: 0s; opacity: 0; pointer-events: none; }
 .detail .tin .lid, .detail .tin .base { position: relative; box-sizing: content-box; aspect-ratio: calc(2 * var(--r)); overflow: hidden; border: 2px solid var(--rule); background: var(--bar); }
-.detail .tin .lid { padding: var(--pp) var(--pp) 0 var(--pl); border-bottom: 0; border-radius: var(--lidr); transform: rotateX(var(--lid)); transform-origin: bottom center; transition: transform var(--morph) ease-in-out, padding var(--morph) ease-in-out, border-radius var(--morph) ease-in-out; }
-.detail .tin .base { padding: 0 var(--pp) var(--pp) var(--pl); border-top-width: var(--seam); border-radius: var(--baser); box-shadow: var(--shd) var(--shadow); transform: rotateX(var(--base)); transform-origin: top center; transition: transform var(--morph) ease-in-out, padding var(--morph) ease-in-out, border-radius var(--morph) ease-in-out, border-width var(--morph) ease-in-out; }
+.detail .tin .lid { padding: var(--pp) var(--pp) 0 var(--pl); border-bottom: 0; border-radius: var(--lidr); box-shadow: var(--lshd) var(--shadow); transform: rotateX(var(--lid)); transform-origin: bottom center; transition: transform var(--morph) ease-in-out, padding var(--morph) ease-in-out, border-radius var(--morph) ease-in-out, box-shadow var(--morph) ease-in-out; }
+.detail .tin .base { padding: 0 var(--pp) var(--pp) var(--pl); border-top-width: var(--seam); border-radius: var(--baser); box-shadow: var(--shd) var(--shadow); transform: rotateX(var(--base)); transform-origin: top center; transition: transform var(--morph) ease-in-out, padding var(--morph) ease-in-out, border-radius var(--morph) ease-in-out, border-width var(--morph) ease-in-out, box-shadow var(--morph) ease-in-out; }
 @property --ti { syntax: '<length-percentage>'; inherits: false; initial-value: 0%; }
 @property --to { syntax: '<length-percentage>'; inherits: false; initial-value: 0%; }
 /* the lid's share of the slab's shadow: not a shadow of the lid (that swung out from behind it as it straightened) but the
@@ -267,14 +294,23 @@ main { max-width: 72rem; margin: 0 auto; }
    arrives; opening is that in reverse (the curves are each other's mirror, and both start and stop gently, like the tin: its
    halves, width, edges and corners all move on ease-in-out, where the frame's window ⇄ phone morph uses ease). A level cut read as a bar being raised. The base keeps its own
    shadow, which tilts with it */
-.detail .tin::before { content: ''; position: absolute; z-index: -1; inset: 0; translate: var(--shx) var(--shy); background: var(--shadow); border-radius: var(--sl) var(--sr) var(--sr) var(--sl) / calc(1.18% + var(--bz) + 2px - 0.0118 * (2 * var(--bz) + 4px)) calc(8.7% + var(--bz) + 2px - 0.087 * (2 * var(--bz) + 4px)) calc(8.7% + var(--bz) + 2px - 0.087 * (2 * var(--bz) + 4px)) calc(1.18% + var(--bz) + 2px - 0.0118 * (2 * var(--bz) + 4px)); --ti: 0%; --to: 0%; clip-path: polygon(-1rem var(--ti), calc(100% - var(--shx)) var(--ti), 100% var(--to), calc(100% + 1rem) var(--to), calc(100% + 1rem) 50%, -1rem 50%); transition: --ti var(--morph) cubic-bezier(0.4, 0, 0.2, 1), --to var(--morph) cubic-bezier(0.8, 0, 0.6, 1); }
+.detail .tin::before { content: ''; position: absolute; z-index: -1; inset: 0; translate: var(--shx) var(--shy); background: var(--shadow); border-radius: var(--shr, var(--sl) var(--sr) var(--sr) var(--sl) / calc(1.18% + var(--bz) + 2px - 0.0118 * (2 * var(--bz) + 4px)) calc(8.7% + var(--bz) + 2px - 0.087 * (2 * var(--bz) + 4px)) calc(8.7% + var(--bz) + 2px - 0.087 * (2 * var(--bz) + 4px)) calc(1.18% + var(--bz) + 2px - 0.0118 * (2 * var(--bz) + 4px))); --ti: 0%; --to: 0%; clip-path: polygon(-1rem var(--ti), calc(100% - var(--shx)) var(--ti), 100% var(--to), calc(100% + 1rem) var(--to), calc(100% + 1rem) 50%, -1rem 50%); transition: --ti var(--morph) cubic-bezier(0.4, 0, 0.2, 1), --to var(--morph) cubic-bezier(0.8, 0, 0.6, 1); }
 .detail .mat:has(.pick.fold:checked) .tin::before { --ti: 50%; --to: 50%; transition: --ti var(--morph) cubic-bezier(0.8, 0, 0.6, 1), --to var(--morph) cubic-bezier(0.4, 0, 0.2, 1); }
+/* flat, the lid's share of the shadow comes back whole, but only once the halves are nearly face-on (it lies still behind
+   them, and showed past a page that was still leaning); leaving for the book it goes first */
+.detail .mat:has(.pick.spread:checked) .tin::before { --ti: 0%; --to: 0%; transition: --ti calc(var(--morph) * 0.35) ease-in calc(var(--morph) * 0.65), --to calc(var(--morph) * 0.35) ease-in calc(var(--morph) * 0.65); }
+.detail .mat:has(.pick.book:checked) .tin::before { transition: --ti calc(var(--morph) * 0.3) ease-out, --to calc(var(--morph) * 0.3) ease-out; }
 .detail .tin .cover { position: absolute; left: var(--pl); top: var(--pp); width: calc(100% - var(--pp) - var(--pl)); height: auto; aspect-ratio: calc(2 * var(--r)); object-fit: cover; object-position: 50% 0%; border: 0 solid var(--rule); border-radius: var(--lidcr); opacity: 0; transition: opacity 0s linear var(--morph), var(--geo); }
 /* the picture rides the tin's morph at full strength: a tin that is leaving for a window or a phone keeps its capture until
    it has gone (the delay above), and a picked capture is there at once (below). Between two of the foldable's captures,
    open or shut, the old one fades out over the new */
 .detail .mat:has(:is(.pick.fold, .pick.closed):checked) .tin .cover { z-index: 1; transition: opacity var(--morph) ease, var(--geo); }
 .detail .tin .base .cover { top: 0; object-position: 50% 100%; border-radius: var(--basecr); }
+/* a `book` capture in the upright tin: turned a quarter clockwise, so that the tin's own quarter turn the other way stands it
+   upright. Before turning, its box is half the capture (as wide as the half is tall, as tall as the half is wide), picking
+   the left half for the lid and the right for the base; the turn swings it down from its top left corner into place */
+.detail .tin .cover.turn { width: calc((100% - var(--pp) - var(--pl)) / (2 * var(--r))); aspect-ratio: 1 / calc(2 * var(--r)); object-position: 0% 50%; border-radius: 11% 0 0 11% / 8% 0 0 8%; transform-origin: 0 0; transform: rotate(90deg) translateY(-100%); }
+.detail .tin .base .cover.turn { object-position: 100% 50%; border-radius: 0 11% 11% 0 / 0 8% 8% 0; }
 /* the screen's ink line is an overlay on each half (as on the frame, .screen::before), not a border on the picture: a border
    would shrink the picture by its width, and the slab's picture, which has none, would jump when it takes over */
 .detail .tin :is(.lid, .base)::after { content: ''; position: absolute; z-index: 2; left: var(--pl); right: var(--pp); top: var(--pp); bottom: 0; pointer-events: none; border: 2px solid var(--rule); border-bottom: 0; border-radius: var(--lidcr); transition: var(--geo); }
@@ -297,6 +333,12 @@ main { max-width: 72rem; margin: 0 auto; }
 .detail .tin:is(:has(.cover[src^="https://destroy.spritefusion.com/"]), html.flat *) .cover { left: 0; top: 0; width: 100%; border-width: 2px 2px 0; }
 .detail .tin:is(:has(.cover[src^="https://destroy.spritefusion.com/"]), html.flat *) .base .cover { border-width: 0 2px 2px; }
 .detail .tin:is(:has(.cover[src^="https://destroy.spritefusion.com/"]), html.flat *)::before, .detail .tin:is(:has(.cover[src^="https://destroy.spritefusion.com/"]), html.flat *) :is(.lid, .base)::after { content: none; }
+/* flat mode: a capture laid flat is the frame alone (one box, no transform), and the book is the two pages side by side */
+.detail .mat:has(.pick.spread:checked) .tin:is(:has(.cover[src^="https://destroy.spritefusion.com/"]), html.flat *) { display: none; }
+.detail .mat:has(.pick.book:checked) .tin:is(:has(.cover[src^="https://destroy.spritefusion.com/"]), html.flat *) { rotate: none; flex-direction: row; width: 80%; height: auto; aspect-ratio: calc(1 / var(--r)); margin-block: 0; }
+.detail .mat:has(.pick.book:checked) .tin:is(:has(.cover[src^="https://destroy.spritefusion.com/"]), html.flat *) :is(.lid, .base) { flex: 1 1 0; aspect-ratio: calc(1 / (2 * var(--r))); }
+.detail .tin:is(:has(.cover[src^="https://destroy.spritefusion.com/"]), html.flat *) .cover.turn { transform: none; width: 100%; height: 100%; aspect-ratio: auto; border-width: 2px 0 2px 2px; border-radius: 1.3rem 0 0 1.3rem; }
+.detail .tin:is(:has(.cover[src^="https://destroy.spritefusion.com/"]), html.flat *) .base .cover.turn { border-width: 2px 2px 2px 0; border-radius: 0 1.3rem 1.3rem 0; }
 .detail .mat:has(.pick:nth-of-type(1):checked) .tin .s1,
 .detail .mat:has(.pick:nth-of-type(2):checked) .tin .s2,
 .detail .mat:has(.pick:nth-of-type(3):checked) .tin .s3,
@@ -317,6 +359,10 @@ main { max-width: 72rem; margin: 0 auto; }
 .detail .mat:has(:is(.pick.closed, .pick.fold):checked) .screen::after { opacity: 1; top: calc(7.055% - var(--cams) / 2); left: auto; right: calc(10.264% - var(--cams) / 2); width: var(--cams); height: var(--cams); /* the cover display's camera sits 47.8pt in from the top and the far side of its 466 x 678pt screen */ translate: 0; border-radius: 50%; transition: opacity calc(var(--morph) * 0.4) ease calc(var(--morph) * 0.6); }
 .detail .frame::after { content: ''; position: absolute; left: 0.3rem; top: 1.5rem; bottom: 1.5rem; border-left: 1.5px solid color-mix(in srgb, var(--rule) 35%, transparent); opacity: 0; transition: opacity calc(var(--morph) * 0.3) ease; }
 .detail .mat:has(:is(.pick.closed, .pick.fold):checked) .frame::after { opacity: 1; transition: opacity calc(var(--morph) * 0.4) ease calc(var(--morph) * 0.6); }
+/* the same foldable open and laid flat (`fold: flat`): the frame as one body at the capture's own shape, the open tin's even
+   edge and corners, no camera and no hairline. It is the tin's flat pose exactly, and appears as the tin's morph ends */
+.detail .mat:has(.pick.spread:checked) .frame { --fade: 0s; --fade-wait: var(--morph); opacity: 1; pointer-events: auto; border-radius: 1.6rem; padding: var(--bz); }
+.detail .mat:has(.pick.spread:checked) .screen { border-radius: 8% / 5.5%; }
 /* under the frame: caption line with the visit button on its right, thumbnails beneath. On a phone the
    button moves under the thumbnails (see the 48rem query), so it's last in the markup and pulled up here */
 .detail .below { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 1rem; margin-top: 0.5rem; }
@@ -332,6 +378,7 @@ main { max-width: 72rem; margin: 0 auto; }
 .detail .thumbs label.tall .cover { aspect-ratio: 9 / 19.5; }
 .detail .thumbs label.bare { border-color: transparent; border-radius: 0.5rem; }
 .detail .thumbs label.fold { width: 2.8rem; border-radius: 0.3rem; } /* a foldable's capture at its own shape (the --r rule above) */
+.detail .thumbs label.fold.book { width: 4rem; }
 .detail .thumbs label.closed { width: 2.8rem; border-left-width: 5px; border-radius: 0.25rem 0.4rem 0.4rem 0.25rem; } /* the shut slab: its spine is the thick side */
 .detail .thumbs :is(label.fold, label.closed) .cover { object-position: center; }
 .detail .thumbs label.bare .cover { mix-blend-mode: multiply; transform: scale(1.42); transform-origin: 50% 42%; }
@@ -537,9 +584,11 @@ footer.site .heart { color: var(--riso-pink); }
   .detail .mat:has(.pick.tall:checked) .screen { border-radius: 1.25rem; }
   .detail .screen::after { top: 0.4rem; height: 0.6rem; }
   .detail .thumbs :is(label.fold, label.closed) { width: 2.3rem; }
+  .detail .thumbs label.fold.book { width: 3.3rem; }
   .detail .stage { --bz: 0.2rem; --hp: 0.6rem; --cams: 0.5rem; }
   .detail .tin { --ro: 1rem; --rh: 2px; --shx: 5px; --shy: 6px; perspective: 700px; }
   .detail .mat:has(:is(.pick.closed, .pick.fold):checked) .frame { box-shadow: 5px 6px 0 var(--shadow); }
+  .detail .mat:has(.pick.spread:checked) .frame { border-radius: 1rem; }
   header.site { margin: 1.4rem auto 2.2rem; row-gap: 1.9rem; } /* breathing room between the subtitle and what follows */
   header.site .pager { margin-inline: auto; } /* detail page: newer / older centred under the title */
   header.site .side { align-items: flex-start; }

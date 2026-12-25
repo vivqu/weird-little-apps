@@ -66,8 +66,10 @@ const shot = wide ? ratio(wide) : 1.6; // the first landscape capture sizes the 
 // frame that resizes between them is distracting; the cover's object-fit: cover absorbs the sliver). A real difference
 // (a 16:10 capture next to 1.76:1 ones) still gets its own shape, fitted inside the stage and centred
 // a foldable's capture keeps its own shape, unclamped: the tin's halves and the shut slab are cut from it
-const frameRatio = (s: (typeof shots)[number]) => (s.fold ? s.image.width / s.image.height : s.tall || Math.abs(ratio(s) / shot - 1) < 0.05 ? shot : ratio(s));
-const tin = shots.some((s) => s.fold === 'open');
+// (a `book` capture is the same device on its side: the tin is drawn upright and turned, so its shape is the capture's, turned)
+const frameRatio = (s: (typeof shots)[number]) => (s.fold === 'book' ? s.image.height / s.image.width : s.fold ? s.image.width / s.image.height : s.tall || Math.abs(ratio(s) / shot - 1) < 0.05 ? shot : ratio(s));
+const inTin = (s: (typeof shots)[number]) => !!s.fold && s.fold !== 'closed'; // shown by the tin: half open, half open on its side, or laid flat
+const tin = shots.some(inTin);
 const matVars = [`--shot: ${shot.toFixed(4)}`, ...shots.map((s, j) => `--r${j + 1}: ${frameRatio(s).toFixed(4)}`)].join('; ');
 // an embedded quote's blockquote needs an id (the provider's script finds it by id to remove it once
 // its iframe is ready) and an inline width (the script copies the inline style onto the iframe)
@@ -95,7 +97,7 @@ const image = card && { src: card.src, width: Number(card.attributes.width), hei
           {app.hidden && <i class="draft">hidden</i>}
           {shots.map((s, j) => (
             <input
-              class:list={['pick', { tall: s.tall, bare: s.bare, panel: s.panel, fold: s.fold === 'open', closed: s.fold === 'closed' }]}
+              class:list={['pick', { tall: s.tall, bare: s.bare, panel: s.panel, fold: inTin(s), book: s.fold === 'book', spread: s.fold === 'flat', closed: s.fold === 'closed' }]}
               type="radio"
               name="shot"
               id={pickId(j)}
@@ -117,7 +119,7 @@ const image = card && { src: card.src, width: Number(card.attributes.width), hei
               <a class="tin" href={buttons[0].go} aria-hidden="true" tabindex="-1">
                 {['lid', 'base'].map((half) => (
                   <span class={half}>
-                    {shots.map((s, j) => s.fold && <Image class={`cover s${j + 1}`} src={s.image} alt="" loading={j === 0 ? 'eager' : 'lazy'} />)}
+                    {shots.map((s, j) => s.fold && <Image class={`cover s${j + 1}${s.fold === 'book' ? ' turn' : ''}`} src={s.image} alt="" loading={j === 0 ? 'eager' : 'lazy'} />)}
                   </span>
                 ))}
               </a>
@@ -132,7 +134,7 @@ const image = card && { src: card.src, width: Number(card.attributes.width), hei
             {many && (
               <div class="thumbs">
                 {shots.map((s, j) => (
-                  <label for={pickId(j)} class:list={{ tall: s.tall, bare: s.bare, fold: s.fold === 'open', closed: s.fold === 'closed' }} style={!s.tall && `--r: ${frameRatio(s).toFixed(4)}`}>
+                  <label for={pickId(j)} class:list={{ tall: s.tall, bare: s.bare, fold: inTin(s), book: s.fold === 'book', closed: s.fold === 'closed' }} style={!s.tall && `--r: ${(s.fold ? s.image.width / s.image.height : frameRatio(s)).toFixed(4)}`}>
                     <Image class="cover" src={s.image} alt="" width={200} />
                   </label>
                 ))}

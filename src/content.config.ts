@@ -117,9 +117,11 @@ const apps = defineCollection({
             bare: z.boolean().optional(),
             panel: z.boolean().optional(),
             // a foldable (the iPhone Duo): `true` for a capture of the open inner screen, shown as the half-open tin;
-            // `closed` for one of the cover display, shown as the shut slab. Written, not derived: open and closed are
+            // `closed` for one of the cover display, shown as the shut slab; `book` for the open screen held sideways
+            // (a landscape capture, the hinge running top to bottom), shown half open like a book; `flat` for the open
+            // screen laid flat (portrait, like `true`, but not bent). Written, not derived: open and closed are
             // both about 1:1.45, as is an iPad portrait, so the shape can't tell them apart
-            fold: z.union([z.literal(true), z.literal('closed')]).optional(),
+            fold: z.union([z.literal(true), z.literal('closed'), z.literal('book'), z.literal('flat')]).optional(),
           }),
         )
         .max(4)

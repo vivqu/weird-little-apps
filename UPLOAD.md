@@ -11,7 +11,7 @@ Every screenshot is one of three kinds, and the kind decides the frame it is sho
 |---|---|---|
 | Browser | a wide capture of a website | a retro browser window: title bar with the app's domain, capture cropped from the top left |
 | Mobile | a phone-shaped image of an iOS or Android app | a phone: our drawn iPhone-style frame, or the image on its own if it already contains a device |
-| Foldable | a capture from a foldable (the iPhone Duo), flagged `fold` | open: a half-open tin, lid up and base flat, the capture cut at its middle; closed: the shut slab |
+| Foldable | a capture from a foldable (the iPhone Duo), flagged `fold` | open: a half-open tin, lid up and base flat, the capture cut at its middle; closed: the shut slab; book: half open on its side, two pages; flat: one flat open body |
 
 The first screenshot in an entry is the cover. It appears on the index (screenshot wall) and as the
 opening image on the detail page. Up to 4 screenshots per app.
@@ -54,6 +54,11 @@ opening image on the detail page. Up to 4 screenshots per app.
   below); a book-style app would fold vertically. The cut is always across the middle of the image's height, so a vertical fold
   needs the capture rotated the way the device is held, hinge horizontal. Store listing images are fine here as anywhere;
   a cover-display capture is phone-ish in use but keep it at the cover's own 1:1.45.
+- **On its side: the book (`fold: book`).** An app that splits the open screen left and right (Vibe 64: chat on one page, the
+  game on the other) is captured landscape, about 1.42:1, and shown half open like a book stood on the desk, both pages angled
+  towards you, cut down the exact middle of the image's width. Don't rotate it to fit the tin.
+- **Laid flat (`fold: flat`).** An app that draws one picture across the whole open screen (a game being played) would be
+  bent in half by the tin. `fold: flat` shows the portrait capture whole, in one flat body with the open tin's edge and corners.
 - Design record: the Design canvas linked from `.claude/PLAN.md` → Foldables.
 
 ## How they are shown
@@ -73,6 +78,6 @@ opening image on the detail page. Up to 4 screenshots per app.
 | `taken` | optional capture date |
 | `bare` | `true` when a phone-shaped image already contains a rendered device, so it is shown without the drawn phone |
 | `panel` | `true` for a store marketing panel |
-| `fold` | `true` for a foldable's open inner screen (the half-open tin), `closed` for its cover display (the shut slab) |
+| `fold` | `true` for a foldable's open inner screen (the half-open tin), `closed` for its cover display (the shut slab), `book` for the open screen on its side (landscape, half open like a book), `flat` for the open screen laid flat |
 
 Size budget: up to 4 per app, 1600px wide at most, around 150 KB each as stored. The build converts every image to webp at the sizes the pages use (about 100 KB published per screenshot across all sizes; measured in `.claude/registry-plan.md`), so what matters is the stored original.

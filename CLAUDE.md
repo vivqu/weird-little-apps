@@ -27,7 +27,7 @@ node scripts/social.mjs                              # after a build: recapture 
 
 ## Adding an app
 
-The step-by-step (screenshots, compression, alt text, research, created date, frame check) is `.claude/new-app.md`. One folder, `src/content/apps/<id>/`, holding `index.yaml` and up to four screenshots. The folder name is the URL (`/apps/<id>/`). Field reference with an example: `src/content/README.md`. How to capture and flag screenshots: `UPLOAD.md`. The build validates the entry and fails with the file and field named if something is off; it also logs entries without a screenshot. Two optional lines, `about:` and `place:`, file it on the explore page (ids from `explore` in `site.yaml`). Order, accession numbers and phone-vs-browser framing are derived, never written; a foldable's framing (`fold: true` / `fold: closed`, the iPhone Duo) is the one written framing, since its shape matches an iPad's. An entry with `hidden: true` is kept out of production builds but shown, tagged, on the dev server; unreviewed imports carry it until the curator has been through them.
+The step-by-step (screenshots, compression, alt text, research, created date, frame check) is `.claude/new-app.md`. One folder, `src/content/apps/<id>/`, holding `index.yaml` and up to four screenshots. The folder name is the URL (`/apps/<id>/`). Field reference with an example: `src/content/README.md`. How to capture and flag screenshots: `UPLOAD.md`. The build validates the entry and fails with the file and field named if something is off; it also logs entries without a screenshot. Two optional lines, `about:` and `place:`, file it on the explore page (ids from `explore` in `site.yaml`). Order, accession numbers and phone-vs-browser framing are derived, never written; a foldable's framing (`fold: true` / `fold: closed` / `fold: book` / `fold: flat`, the iPhone Duo) is the one written framing, since its shape matches an iPad's. An entry with `hidden: true` is kept out of production builds but shown, tagged, on the dev server; unreviewed imports carry it until the curator has been through them.
 
 ## Workflow
 
@@ -82,7 +82,9 @@ face-on, the hinge side widens to two bezels, the corners and the tin's width be
 right side) while the picture cross-fades inside it; the real slab only takes over in the last fifth. AltoPaint is the
 test entry (`node scripts/morph.mjs /apps/altopaint 2 3`, and `3 2`; `1 2` is two open captures, a cross-fade inside a
 still tin). Read the sheet for: one object throughout (never a second outline showing under or beside the tin), the
-picture at full strength, and no jump in the last frames where the slab takes over.
+picture at full strength, and no jump in the last frames where the slab takes over. Vibe 64 is the test entry for the
+other two poses (`node scripts/morph.mjs /apps/vibe-64 1 4`, and `4 1`): the book turns a quarter and opens out flat, one
+object throughout, and the frame takes over from the flat tin in the last frame without a jump.
 
 **A new frame that uses transforms needs a flat fallback.** Some readers redraw the page from its DOM and can't load css
 transforms (a page rasterizer in a sandboxed, script-less iframe; the foldable tin was the first frame they broke). When

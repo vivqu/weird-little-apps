@@ -14,6 +14,7 @@ const TILTS = [2, -2.5, 3.5, -1.5, 2.5, -3, 1.5, -2];
 const tilt = TILTS[[...app.id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 9973, 7) % TILTS.length];
 // a foldable's capture keeps its own shape (about 1:1.45 for the iPhone Duo, open or closed); the tin's halves are cut from it
 const ratio = shot && (shot.image.width / shot.image.height).toFixed(4);
+const tinWidth = shot?.fold === 'book' ? 720 : 320; // the book lies across most of the tile, as wide as a window; the upright tin is half that
 const standing = shot?.tall || shot?.fold; // a phone-shaped or foldable cover stands in the phonebox
 ---
 
@@ -22,13 +23,14 @@ const standing = shot?.tall || shot?.fold; // a phone-shaped or foldable cover s
     {app.hidden && !standing && <i class="draft">hidden</i>}
     {standing ? (
       <span class="phonebox">
-        {shot.fold === 'open' ? (
-          <span class="tin" style={`--tilt: ${tilt}deg; --r: ${ratio}`}>
-            <span class="lid"><Image class="cover" src={shot.image} alt={shot.alt} width={320} /></span>
-            <span class="base" aria-hidden="true"><Image class="cover" src={shot.image} alt="" width={320} /></span>
+        {shot.fold === 'open' || shot.fold === 'book' ? (
+          /* `book`: the same two halves side by side (lid = the left page, base = the right), the capture cut down its middle */
+          <span class:list={['tin', { book: shot.fold === 'book' }]} style={`--tilt: ${tilt}deg; --r: ${ratio}`}>
+            <span class="lid"><Image class="cover" src={shot.image} alt={shot.alt} width={tinWidth} /></span>
+            <span class="base" aria-hidden="true"><Image class="cover" src={shot.image} alt="" width={tinWidth} /></span>
           </span>
         ) : (
-          <span class:list={['phone', { bare: shot.bare, panel: shot.panel, closed: shot.fold === 'closed' }]} style={`--tilt: ${tilt}deg; --r: ${ratio}`}>
+          <span class:list={['phone', { bare: shot.bare, panel: shot.panel, closed: shot.fold === 'closed', spread: shot.fold === 'flat' }]} style={`--tilt: ${tilt}deg; --r: ${ratio}`}>
             <Image class="cover" src={shot.image} alt={shot.alt} width={320} />
           </span>
         )}
