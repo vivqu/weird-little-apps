@@ -1,0 +1,36 @@
+name: The Invisible Library
+tagline: books that only exist in other books
+url: https://invisiblelibrary.info/
+form_factor: web
+about: books
+by:
+  - name: Olivier Szczepaniak
+    url: https://olivierszczepaniak.com/
+  - name: Aleph One
+    url: https://alephone.tech/
+why: this is the kind of weird imaginary app-slash-art-piece that i'm here for! 
+collected: 2026-12-25T13:36:46Z
+
+created: 2026
+links:
+  - { label: the original blog, url: https://invislib.blogspot.com/ }
+quotes:
+  - text: ALL BOOKS AND PUBLICATIONS IN THIS COLLECTION DON’T EXIST. THEY ARE, HOWEVER, SUBJECT FOR LOAN.
+    url: https://invisiblelibrary.info/
+screenshots:
+  - image: ./landing.jpg
+    alt: the invisible library in blackletter over filter pills for source, fictional author and genre, a count of 781 books, and a grid of plain covers starting with the grasshopper lies heavy and necronomicon
+    caption: the collection
+    taken: 2026-12-25
+  - image: ./detail.jpg
+    alt: a card for the necronomicon by abdul alhazred, found in three lovecraft stories and attributed to the mad arab, with a check out button beside its blank dotted cover
+    caption: looking up a book
+    taken: 2026-12-25
+  - image: ./checkout.jpg
+    alt: a browser alert over the necronomicon card saying this book does not exist, your checkout is imaginary, please visit the library of babel for pickup
+    caption: checking it out
+    taken: 2026-12-25
+  - image: ./about.jpg
+    alt: the about page, a borgesian catalog of books that exist only within other books, with how it works and the rules as numbered lists, library cards at five dollars and loans of 30 days
+    caption: how to get there
+    taken: 2026-12-25
