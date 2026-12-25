@@ -806,7 +806,8 @@ body:has(main.explore) { overflow-x: clip; } /* the pencil runs off the right ed
 .xpill:hover { background: color-mix(in srgb, var(--riso-sky) 45%, var(--paper-2)); }
 .xpill[aria-pressed=true], .xpill[aria-pressed=true]:hover { background: var(--riso-sky); box-shadow: 2px 2px 0 var(--shadow); font-weight: 500; }
 @media (prefers-reduced-motion: reduce) { .xslide, .xpencil, .xtab svg { transition: none; } }
-.xlist { overflow-y: auto; min-height: 0; }
+.xlist { overflow-y: auto; min-height: 0; scrollbar-width: none; } /* the list still scrolls inside the notepad; the bar itself is not drawn */
+.xlist::-webkit-scrollbar { display: none; }
 .xlist li a { display: grid; grid-template-columns: 4.6rem minmax(0, 1fr); gap: 0 0.7rem; align-items: center; padding: 0.55rem 0.3rem; text-decoration: none; border-bottom: 1px solid var(--tape); font-size: 0.74rem; }
 .xlist li a:hover { background: color-mix(in srgb, var(--riso-sky) 45%, var(--paper-2)); }
 .xlist img, .ximg { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: left top; border: 2px solid var(--rule); border-radius: 4px; background: var(--bar); }
