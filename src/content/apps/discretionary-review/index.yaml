@@ -1,0 +1,45 @@
+name: Discretionary Review
+tagline: defeat the planning commission
+url: https://housing.over.pizza/
+form_factor: web
+about: play
+place: usa
+by:
+  - name: Oliver Sin
+    url: https://x.com/Olliesiin
+why: well, i immediately failed and got an F grade. It's incredible how many homes some players managed to build!
+collected: 2026-12-29T21:05:30Z
+
+created: 2026-10-07
+quotes:
+  - text: |-
+      I made this because I wanted people to see for themselves why it is so hard to find a place to live in San Francisco. Every site you fought over is real, and a lot of those homes still haven't been built.
+
+      If it made you laugh, or made you a little mad, that was the idea.
+    url: https://housing.over.pizza/
+  - text: ever wondered why you can't find housing in sf? i made a game where you try to build some. every site is a real project and every law is real. see how far you get.
+    url: https://x.com/Olliesiin/status/2107849634551062876
+    date: 2026-10-07
+    embed: true
+    media: true
+recs:
+  - { title: Reading List 10/10/26, url: https://www.construction-physics.com/p/reading-list-101026, by: Construction Physics, date: 2026-10-10 }
+  - { title: A city-building game in which the city would prefer you didn't, url: https://news.ycombinator.com/item?id=50036864, by: Hacker News, date: 2026-10-10 }
+
+screenshots:
+  - image: ./landing.jpg
+    alt: the title card for discretionary review, a city-building game in which the city would prefer you didn't, with the rules for january 2015, a choice of san francisco, los angeles or new york city, three difficulties and a start in 2015 button
+    caption: cities under discretionary review
+    taken: 2026-12-29
+  - image: ./game-start.jpg
+    alt: a pixel-art map of san francisco in january 2015 dotted with yellow plus pins and orange pins, $36m in cash across the top, and a side panel for 2918 mission st, a coin laundromat that allows 55 homes and 6 stories
+    caption: immediately overwhelmed
+    taken: 2026-12-29
+  - image: ./proposal.jpg
+    alt: the proposal sheet for 2918 mission st with 55 homes at 6 stories and the required 12% on site selected, a road ahead of five steps taking up to 6 years 6 months, and a green pencils today bar above a file the application button
+    caption: housing is so complicated
+    taken: 2026-12-29
+  - image: ./approves.jpg
+    alt: a green board approves, 11-0 card for 5m (fifth and mission) in june 2019 with every supervisor's district marked aye, over a night-time map, a project list with one dead and one suing the city, and a red does not pencil bar
+    caption: finally approved but doesn't help in my goals
+    taken: 2026-12-29
