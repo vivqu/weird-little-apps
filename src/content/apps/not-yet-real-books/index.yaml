@@ -1,0 +1,35 @@
+name: Not Yet Real Books
+tagline: NYRB cover generator
+url: https://davegilson.com/book-cover-maker.html
+form_factor: web
+about: books
+place: nyc
+by: { name: Dave Gilson, url: https://davegilson.com/ }
+submitted:
+  by: Dave Gilson
+  sent_note: from the suggestion box
+  stamp: sun
+why: I spent dozens of hours on the cover design for [my own book](https://vivqu.com/books/autumn/), so it's a bit demoralizing to see how easy it was to generate in a beautiful NYRB Classics style 😅
+collected: 2026-12-29T21:48:24Z
+
+links:
+  - { label: a similar project, url: https://strawberrymaster.github.io/penguin/ }
+quotes:
+  - text: |-
+      I was joking with someone that it would be funny to see one of those distinctive NYRB book covers for a book that NYRB would never publish. That's when I realized that a book cover generator would be a fun project.
+    
+      This is kind of a niche app for people who like the distinctive design of NYRB Books and think it's fun to imagine their own versions of NYRB books… what I call Not Yet Real Books (don't want to upset the real NYRB Books!).
+
+screenshots:
+  - image: ./examples.jpg
+    alt: the bookshelf, eight made-up covers in two rows with a coloured title box on each picture, among them the very hungry caterpillar over a painted caterpillar, the da vinci code and dune over a sunset
+    caption: books in the NYRB style
+    taken: 2026-12-29
+  - image: ./landing.jpg
+    alt: the not yet real books page before anything is filled in, a form for title, author, cover image and three rows of colour swatches beside a blank grey cover with a navy box reading book title, author name
+    caption: create your own
+    taken: 2026-12-29
+  - image: ./my-book.jpg
+    alt: the form filled in with the title autumn and the author vivian qu, and beside it the finished cover, a navy box with red and cream lettering over a japanese woodblock print of maple leaves above a river
+    caption: my book as a NYRB print
+    taken: 2026-12-29
