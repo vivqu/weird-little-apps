@@ -1,0 +1,44 @@
+name: Chinese Cigarette Museum
+tagline: every Chinese cigarette box
+url: https://www.ciggies.app/
+form_factor: web
+about: odds
+place: china
+by:
+  - name: "@0x_ultra"
+    url: https://x.com/0x_ultra
+why: my grandfather is a chainsmoker still to this day, even at 93 years old. I think he would love this website. 
+collected: 2026-12-29T20:31:55Z
+
+created: 2026-03
+tags: [next-js]
+quotes:
+  - text: |-
+      I’ve been fascinated by Chinese cigarette packs for years. The artwork varies by brand and region, and many designs have a history of their own.
+
+      I built this archive to put the photos, specifications, and translations I found across forums and listings in one place.
+    url: https://www.ciggies.app/
+recs:
+  - { title: An online museum of Chinese cigarette packaging art., url: https://kottke.org/26/03/0048597-an-online-museum-of-chinese, by: kottke.org, date: 2026-03-20 }
+  - { title: This Creative Studio Released a “Ciggiedex” of Chinese Cigarette Brands, url: https://radii.co/article/ciggie-app-0x-ultra-chinese-cigarette-catalog, by: RADII, date: 2026-04-21 }
+  - { title: "The rise of Chinese cigarettes: Are young smokers falling for the aesthetic or the state-run business?", url: https://tiyajourno.substack.com/p/the-rise-of-chinese-cigarettes-are, by: Notes from the underground, date: 2026-05-14 }
+  - { title: The Guide to the Weird Wide Web, url: https://www.pi.fyi/p/the-guide-to-the-weird-wide-web, by: Perfectly Imperfect, date: 2026-06-15 }
+  - { title: A museum of the Chinese cigarette pack, url: https://www.casestudy.club/issues/010/, by: Case Study Club, date: 2026-08-03 }
+
+screenshots:
+  - image: ./landing.jpg
+    alt: 中国卷烟博物馆 in large black characters over chinese cigarette museum, 219 brands and 3,313 products and a browse collection button, set in a pannable wall of cigarette packs at 77% zoom
+    caption: pinterest for cigarettes
+    taken: 2026-12-29
+  - image: ./preview.jpg
+    alt: a preview card for pack № 3690, shuangxi classic 1906 middle, a red pack with a gold double happiness character priced at ¥20, with a view pack button over a dimmed grid of pack cards
+    caption: my grandfather's favorite
+    taken: 2026-12-29
+  - image: ./detail.jpg
+    alt: the pack page for 双喜（经典1906中支）from mainland china, photo 1 of 15 beside its price of ¥20 per pack, favorite, mark tried and wishlist buttons, and specifications listing 8 mg tar and 0.8 mg nicotine
+    caption: stats and save for later
+    taken: 2026-12-29
+  - image: ./search.jpg
+    alt: a search the archive box with shuang typed in, listing shuangxi classic soft at ¥11, shuangxi soft at ¥6.5, shuangxi tin at ¥30 and two shuangye packs, each with a thumbnail
+    caption: search
+    taken: 2026-12-29
