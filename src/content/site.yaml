@@ -50,4 +50,5 @@ explore:
     - { id: nyc, label: new york city, x: 29.4, y: 25.8 }
     - { id: uk, label: united kingdom, x: 49.4, y: 15.8 }
     - { id: china, label: china, x: 78.9, y: 30.1 }
+    - { id: japan, label: japan, x: 88.3, y: 29.3 }
     - { id: here, label: wherever you are, anywhere: true }

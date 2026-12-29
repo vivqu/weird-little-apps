@@ -1,0 +1,42 @@
+name: Tomarigi
+tagline: live camera streams from Japan
+url: https://tomarigi.me/
+form_factor: web
+about: maps
+place: japan
+by:
+  - name: とむい
+    url: https://x.com/tomuisan
+why: i've wanted to do this with other live streams (esp the ISS), so happy I can just tune in via tomui-san's website!
+collected: 2026-12-29T21:20:26Z
+tags: [vibe-coded, claude-code, claude]
+
+created: 2026-08-17
+links:
+  - { label: how it works, url: https://tomarigi.me/about/en }
+quotes:
+  - text: |-
+      Tomarigi is the Japanese word for a bird's perch: a place to pause for a moment and look around without needing a destination.
+    url: https://tomarigi.me/about/en
+recs:
+  - { title: "Nearly 1,400 live streams from Japan", url: https://news.ycombinator.com/item?id=49336772, by: Hacker News, date: 2026-08-17 }
+  - { title: "Japan Live Camera Guide: How to Use Webcams to Plan a Smarter Self-Guided Trip", url: https://selfguidejapan.com/blog/japan-live-camera, by: Self Guide Japan, date: 2026-08-20 }
+  - { title: "Flock to Tomarigi, the viral app that lets you perch in over 1,000 spots throughout Japan", url: https://soranews24.com/2026/08/31/flock-to-tomarigi-the-viral-app-that-lets-you-perch-in-over-1000-spots-throughout-japan/, by: SoraNews24, date: 2026-08-31 }
+
+screenshots:
+  - image: ./landing.jpg
+    alt: tomarigi japan, a perch for japan's live cameras, with 2,064 streaming now, a map of japan covered in orange numbered clusters, a top five by viewers led by tokyo bay 4k, and category chips from nature 508 to rivers & roads 520
+    caption: cameras to click on
+    taken: 2026-12-29
+  - image: ./tokyobay.jpg
+    alt: the tokyo bay 4k with lofi & jazz camera open over the map with 543 watching, a dusk skyline above the looping rainbow bridge ramp, 5° and 06:18 in the corner, and next, nearest next and nearby hotels buttons
+    caption: beautiful views from tokyo bay
+    taken: 2026-12-29
+  - image: ./trains.jpg
+    alt: tomarigi rail, ride japan by rail from the map, with every line in japan drawn in colour by type, 5,721 railway videos, a trending routes list and chips from shinkansen 56 to local / rapid 4,176
+    caption: explore trains
+    taken: 2026-12-29
+  - image: ./recording.jpg
+    alt: a green line picked out on a contour map of akita beside a card for the akita nairiku line's takanosu to kakunodate cab view, a snowy 4k video still with a play button, 2 h 5 min long, published 2025
+    caption: watch by train line
+    taken: 2026-12-29
